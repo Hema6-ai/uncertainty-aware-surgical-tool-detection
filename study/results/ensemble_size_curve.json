@@ -1,0 +1,3170 @@
+[
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_1",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7413174534691682,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7905757783970174,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.80846631445137,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8120950757114439,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8212560386473431,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_1",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7518142135642135,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.8034625979838577,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8251204973996348,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8463402406417112,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8693181818181818,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_1",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7681360929070208,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7873825122699993,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7989517846433334,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8139468097230436,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8283582089552239,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_1",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.8220336134453781,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.8696246904558926,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8861056306580604,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8955897373442131,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.9009661835748792,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_2",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.4805714573697467,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.530332266534132,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.558002225318158,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5794562794052449,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.5953346855983772,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_2",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6177474956605391,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6863377471409187,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.734814406253441,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7744337850023334,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8055555555555556,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_2",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6219252647267975,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5930661639448258,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5852885674071272,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5806645244075928,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.5802238805970149,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_2",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.5135461414002686,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5725057794278994,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5939285132594087,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5996387085895283,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.5894886363636364,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_3",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6745857967350505,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6835337309618026,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.6801544146272407,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7047588060088061,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7353846153846154,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_3",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7993028090096546,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.8180884309356212,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.836775080813327,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8491445298433886,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8638059701492538,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_3",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7265882893535798,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7326970789574583,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7427443571065948,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7567091906785851,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7775175644028103,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_3",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7466234248842945,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7270024334405052,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7180827132765809,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.699349213528318,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.6884328358208955,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_4",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.83474414827356,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.843125418834445,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8118925287432909,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7908761501227255,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7465753424657534,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_4",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7060766389381062,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7056044589286907,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7205406300373443,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7450022956723004,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7367149758454106,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_4",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.8990268477909931,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.9025608271617805,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.9020455730499316,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8837412753493588,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8661971830985916,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_4",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.8823083361528447,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.8852438551147201,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8897425665101721,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8985757858699035,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.9085714285714286,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_5",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7586420303093708,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7948032640137815,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.811080590497585,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8120946900499331,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8113207547169811,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_5",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7349967255644473,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7778466671625508,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7951058182645145,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.807024783526604,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8214285714285714,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_5",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6958286454663402,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7427704661169221,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7434293985781056,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7442580937580938,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7465034965034966,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_5",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7107765653886343,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7768863008436067,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8047974783863074,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8283530168750532,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8502758077226162,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_6",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7753557988852107,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.8328731952307553,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8577133541556948,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8750117697955236,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8886554621848739,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_6",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7444941360382538,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7855513658881196,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8307038798335439,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8579659090909091,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8749999999999999,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_6",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7327300778776499,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.8097362334616847,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.835806522870708,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.845376984126984,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8480113636363635,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_6",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6552132838980665,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6678685918849296,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.6840126719364227,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.6937143806994553,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.702020202020202,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_7",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6862724953618071,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.731538700321234,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7410921306947216,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7557031750709912,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7612068965517241,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_7",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.5960734898176758,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.626127365159655,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.6454445184741897,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.6618626702090785,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.6681034482758621,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_7",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6087503824504105,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6398233013443274,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.6609668931677264,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.6820927495711856,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_7",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7078858158844635,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7428477813821155,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7363601782875789,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7257134017055062,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7239858906525574,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_8",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6030516431924882,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6803077725612938,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.702314814814815,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7194444444444446,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7361111111111112,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_8",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.5894550264550265,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6123276436906574,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.6180492135971588,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.6231481481481482,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.6203703703703705,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_8",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.5393317230273752,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.4852858293075686,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.4166666666666667,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.38796296296296295,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.36574074074074076,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_8",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6007513227513227,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5966640211640211,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.6018439153439153,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.6148148148148149,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.6157407407407407,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP1",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.860225134408602,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.8798204895594601,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8790831304112554,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8766343688990748,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8800000000000001,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP1",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.8111049410359756,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.8501461801893878,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8799136424731182,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8953405017921148,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.9032258064516129,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP1",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.8049866711469533,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.841009286714115,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8469626373580074,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8514700940860216,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.85546875,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP1",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.8271766509044041,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.8344684028146905,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8481972446236558,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8678207885304661,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8766666666666666,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP2",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6572900762135518,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6842110655556249,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7099044863012095,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7247765567765567,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7333333333333334,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP2",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6620425896314441,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6596591409867272,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.6759606656256405,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.6993895950792502,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7172619047619048,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP2",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6375747772167208,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5751803659906921,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5497484864672364,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5223977411477411,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.5054945054945056,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP2",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7039375815308814,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7125064427231147,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.711203711821119,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7088907127789801,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7057291666666666,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP3",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6482547766888282,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5939062773114496,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5332098498564016,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5024336589336589,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.4791666666666667,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP3",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6745774033617704,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6459376471863365,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.6161356328856329,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5858418549043549,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.5659340659340659,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP3",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6770451162553465,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6682409469278234,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.6711079772079772,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.6809170838420837,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.6933333333333334,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP3",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.5949998819510296,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5974125663050233,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5979741758241758,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5971941391941392,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.5973333333333333,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP4",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6531697622230711,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.548463770245559,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.4870172665787841,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.49014098707664894,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.5194805194805195,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP4",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6626507920958351,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7195908837999673,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7309304729671978,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7285898297491039,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7109375,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP4",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6319133064516128,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.602718313257315,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5937755209813053,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.6002092849679056,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.6394984326018809,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP4",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8s",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6503761109425736,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5278588687857841,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.43492020922494123,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.3630609407130399,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.3160173160173161,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_1",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7510635312926623,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7966560755997562,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8104001343415763,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8140123850720865,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8080808080808081,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_1",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7104389816870634,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7368744339403575,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7481461934008982,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7486976696695368,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7352941176470589,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_1",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6920911199256157,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7368141161464822,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7628981850772132,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7858099114815532,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.830223880597015,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_1",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7709365386588829,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7755140498795499,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7794429002010023,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7971708410814033,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8067226890756303,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_2",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.5116145057128663,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5532169113594219,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5760476760697943,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5698261285969266,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.5377777777777778,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_2",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.5794321112842192,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6236160624642085,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.6727009580545256,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7121347066550567,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.763157894736842,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_2",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.4502918571686164,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5215023760272537,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5396103790728956,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5593855766813534,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.58,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_2",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.5239103486314216,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5523673500994372,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5586690779114323,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5710815827429058,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.576923076923077,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_3",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7084217146361823,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7355159647989991,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7465383987633917,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7577154513760107,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7753846153846153,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_3",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7673758731594551,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7951765648128399,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8096239942479277,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8123239666391553,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8134328358208955,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_3",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6996125266766665,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6859881520986228,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7106134011992248,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7413464452214452,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7632275132275131,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_3",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7219175000993745,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7301953286216354,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7441003040164618,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7646254909393845,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8019323671497585,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_4",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.8458706068719909,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.910379265318271,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.9166312175497723,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.9247791563247059,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.9396135265700484,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_4",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.8221160853055697,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.8590291143144831,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8670469096594416,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8863182722364309,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8865546218487396,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_4",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7742310494716891,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.8523435678989412,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8520036071126006,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8364550494928655,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.821917808219178,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_4",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.8477290100423097,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.9098016654152403,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.9328640954567232,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.9510707031273895,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.9571428571428572,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_5",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7029579650794824,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.738543129859212,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7598841642860057,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7839161809085813,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8087021755438859,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_5",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7041162856367251,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7699623871727741,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7936112616997759,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8031326611022658,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8045705279747833,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_5",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7114350207229792,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7287779941395304,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7508425887968391,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7628322382092935,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7621483375959079,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_5",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7402688263711281,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7617080908090534,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7752197733703187,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7828024341387513,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7858333333333334,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_6",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7772980115517429,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.852007397818922,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8787959026267849,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8851010424760425,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8969230769230769,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_6",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7513549334074967,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7185974600346922,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7133301574051225,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7077664440750786,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.72,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_6",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7183224055356409,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7518455128170172,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.772189402075744,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7823529411764706,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7878151260504203,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_6",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7943608702207016,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.8104124096232926,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8128864406409164,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7869936264360817,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7584541062801933,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_7",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.5696177230948682,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6003581508160823,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.6162666766088962,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.6236904940818724,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.6155202821869489,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_7",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.5223841176303556,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5213105094895548,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5219791914781063,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5312053214517471,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.5287456445993032,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_7",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6779496653516262,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6762947056382126,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.6761551329717961,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.6714773421687577,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.6742160278745645,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_7",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.5969105940667954,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.596909846927543,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5940885324936258,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5885915015427211,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.5827272727272728,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_8",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.662962962962963,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6374365804160325,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.6500190258751902,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.6768518518518518,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.6898148148148149,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_8",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.561011011011011,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5057667256297393,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5084030948756977,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5244419076610857,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.5231481481481481,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_8",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.5103881278538813,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5310185185185186,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5467592592592593,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5703703703703704,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.5648148148148148,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "endovis",
+    "held_out_sequence": "seq_8",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.4666666666666668,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.46296296296296297,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.4569444444444445,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.4749999999999999,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.4953703703703704,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP1",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7761851665732713,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.8170813954036632,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.8442914710177816,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.8670798203812315,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.8709677419354838,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP1",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7494212977316426,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5963953466114027,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5128061091567766,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.4366862792380034,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.4012539184952978,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP1",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6865577131202132,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7583130709493613,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7774007950861399,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7853881750433473,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7948717948717949,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP1",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7055716320716321,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7434655749741956,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7511095312733242,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7707811613673683,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7774294670846394,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP2",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6339084434084434,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5547251374965191,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5152125287343898,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.47047019476687,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.44729344729344733,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP2",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.5531060557376346,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5006001185994312,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.45338129198818145,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.43178264652014653,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.41866666666666663,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP2",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.5696390650285388,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5155708552324096,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.49783588217338215,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.4873007733007733,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.4917582417582418,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP2",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.5824318509602078,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5395951396582002,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5227020598973185,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5079970695970696,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.4910714285714286,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP3",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6588605336234646,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5917800303762485,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5919024926686217,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5921414141414141,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.6085858585858586,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP3",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6218006868131869,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5980239251489252,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5649690401244111,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.5387977207977208,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.5266666666666667,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP3",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6972952547239631,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7068712403337403,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7111149714908335,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7287795331105675,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7573333333333333,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP3",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6544832362082362,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.5914189581810272,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.5860646557146556,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.598989898989899,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.6035353535353536,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP4",
+    "label_smoothing_lambda": 0.05,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6265980137509549,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6003149231283423,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.6164551388615076,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.6334706439393939,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.6536796536796536,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP4",
+    "label_smoothing_lambda": 0.0,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6613524406627855,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6696356529967467,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.689054075418046,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.6964508530685002,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.6960784313725491,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP4",
+    "label_smoothing_lambda": 0.1,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.7479849280886891,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.7446942961710873,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.7589060335846686,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.7683509199134199,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.7662337662337663,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  },
+  {
+    "dataset": "opencas",
+    "held_out_sequence": "OP4",
+    "label_smoothing_lambda": 0.2,
+    "arch": "yolov8m",
+    "curve": {
+      "1": {
+        "mean_auroc": 0.6219152303440728,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "2": {
+        "mean_auroc": 0.6759240579985066,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "3": {
+        "mean_auroc": 0.6728857569133304,
+        "n_subsets": 10,
+        "n_subsets_possible": 10
+      },
+      "4": {
+        "mean_auroc": 0.6639329004329004,
+        "n_subsets": 5,
+        "n_subsets_possible": 5
+      },
+      "5": {
+        "mean_auroc": 0.6742857142857143,
+        "n_subsets": 1,
+        "n_subsets_possible": 1
+      }
+    }
+  }
+]

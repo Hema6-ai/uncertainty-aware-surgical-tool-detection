@@ -1,0 +1,21 @@
+\begin{table}[H]
+\caption{Ensemble-size curve (mean AUROC at M=1 vs. M=5) for EndoVis at its full held-out test-set size (69--75 images) vs. subsampled to exactly 40 images (matching OpenCAS's fixed per-fold test-set size, 200 random subsample draws), alongside OpenCAS's own native curve.}
+\label{tab:subsample}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\begin{tabularx}{\textwidth}{CCCCC}
+\toprule
+\textbf{Arch.} & \textbf{M} & \textbf{EndoVis (full, 69--75 img)} & \textbf{EndoVis (subsampled to 40 img)} & \textbf{OpenCAS (native, 40 img)}\\
+\midrule
+yolov8m & 1 & 0.676 & 0.674 & 0.659\\
+yolov8m & 2 & 0.701 & 0.700 & 0.638\\
+yolov8m & 3 & 0.714 & 0.713 & 0.629\\
+yolov8m & 4 & 0.725 & 0.722 & 0.624\\
+yolov8m & 5 & 0.731 & 0.729 & 0.624\\
+yolov8s & 1 & 0.698 & 0.696 & 0.697\\
+yolov8s & 2 & 0.726 & 0.725 & 0.684\\
+yolov8s & 3 & 0.737 & 0.736 & 0.673\\
+yolov8s & 4 & 0.746 & 0.746 & 0.668\\
+yolov8s & 5 & 0.752 & 0.752 & 0.669\\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[H]
+\caption{Per-instrument sensitivity check: error-detection AUROC under the merged (all-instrument) box versus the any-instrument box (max IoU against each individual instrument's annotation), native in-domain cells, label smoothing $\lambda=0$ only.}
+\label{tab:sens_primary}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\begin{tabularx}{\textwidth}{CCCCC}
+\toprule
+\textbf{Dataset} & \textbf{Arch.} & \textbf{n cells} & \textbf{Merged AUROC} & \textbf{Any-instrument AUROC}\\
+\midrule
+endovis & yolov8m & 40 & 0.677 $\pm$ 0.147 & 0.593 $\pm$ 0.159\\
+endovis & yolov8s & 40 & 0.692 $\pm$ 0.124 & 0.548 $\pm$ 0.173\\
+opencas & yolov8m & 20 & 0.646 $\pm$ 0.121 & 0.742 $\pm$ 0.117\\
+opencas & yolov8s & 20 & 0.696 $\pm$ 0.109 & 0.769 $\pm$ 0.118\\
+\bottomrule
+\end{tabularx}
+\\[2pt]\footnotesize Mean $\pm$ SD across cells (one cell = one held-out sequence $\times$ seed). Full per-cell records are archived in the study repository (Supplementary Materials Section~S4).
+\end{table}

@@ -1,0 +1,82 @@
+[NEEDS-HUMAN: on institutional letterhead or plain text as required by the submission portal; insert date and corresponding author email — see NEEDS-HUMAN.md item 1]
+
+Dear Editor,
+
+We would like to submit our manuscript, "Uncertainty Quantification for YOLO-Based Surgical
+Tool Detection: A Sequence-Grouped Evaluation with a Pre-Specified Analysis Protocol and Mostly
+Negative Results," for consideration as a research article in *Journal of Imaging*.
+
+An earlier version of this work was submitted to another journal and was desk-rejected without
+peer review. In the course of our own subsequent audit of that earlier version, prompted by the
+rejection, we discovered that its headline near-perfect error-detection performance for
+YOLO-based surgical tool detection had come from a confidence-threshold search conducted on the
+same held-out data used to report it — an evaluation-protocol error that inflated the reported
+performance. That earlier version was never peer-reviewed and remains unpublished; we are
+disclosing this history here in the interest of full transparency about how the corrected
+protocol in this submission came about.
+
+This submission is a complete re-evaluation of the same underlying question, built around a
+corrected, pre-specified analysis protocol: sequence-grouped train/test splits (so no sequence
+contributes to both training and evaluation), a threshold-free primary metric
+(error-detection AUROC) in place of the earlier threshold-dependent one, cluster-bootstrap
+confidence intervals resampled by held-out sequence rather than by image, and Holm-Bonferroni
+correction applied across all 46 statistical comparisons we report. We are explicit throughout
+the manuscript, including in the Limitations section, that OpenCAS (4 sequences) and EndoVis
+2017 (8 sequences) provide a small number of independent clusters, so our bootstrap intervals
+are an approximation rather than a claim of high statistical power.
+
+The results are mostly negative, and we report them as such rather than reframing them as a
+positive contribution. Of the 46 pre-specified comparisons, 14 survive full correction under the
+study's primary merged-instrument-box error definition. Label smoothing has no measurable
+effect on error-detection AUROC on either architecture or dataset. Monte Carlo Dropout's
+variance signal is indistinguishable from chance as an error detector. Deep ensembling survives
+correction on EndoVis under this primary definition, and we directly tested and rejected
+test-set size as the explanation for why it does not on OpenCAS — but as described below, this
+EndoVis benefit does not hold under our any-instrument sensitivity re-scoring, so we do not
+count it among the study's robust findings. Among the largest and most consistent effects we
+observe is not any uncertainty-quantification method at all, but genuine cross-dataset
+distribution shift: confidence stops reliably tracking correctness under shift, though we found
+raw localization degrades at least as much as confidence's discrimination ability does, not
+less, so we do not claim a one-directional dissociation between the two. We believe this
+overall pattern — that several widely used uncertainty-quantification techniques do not
+reliably transfer their expected benefits to this specific detection task and data scale — is a
+useful corrective for a surgical-AI literature that often takes these benefits as given.
+
+We also probed the merged (all-instrument) ground-truth box convention itself, rather than
+only disclosing it as a limitation: a trivial full-frame box, with no model at all, already
+reaches the study's own IoU~$\geq$~0.5 correctness threshold on 62.6% of EndoVis images and
+23.75% of OpenCAS images. We re-ran inference on every archived checkpoint (re-using a Kaggle
+GPU kernel for the ~372k image-inferences that needed fresh any-instrument scoring) and
+re-certified the full 46-comparison family under an alternative "any-instrument" correctness
+definition that rescores each prediction against its best-matching individual instrument rather
+than the merged box, using the identical cluster-bootstrap/Holm-Bonferroni protocol — the two
+definitions agree on only 37.3% of all 30,120 scored predictions. The manuscript reports a
+concordance table stating plainly, comparison by comparison, whether each conclusion holds,
+changes, or does not hold under this alternative definition (full 46-row table in Supplementary
+Materials Section S4): 10 of the 14 merged-box findings hold, and 4 do not — both deep-ensembling
+comparisons, one of the four cross-dataset-shift cells (EndoVis/YOLOv8s), and one perturbation
+effect (EndoVis Occlusion). We removed deep ensembling from the manuscript's list of robust
+findings as a direct consequence of this check, rather than adjusting our reported conclusions
+to make them look more robust than the check actually found them to be.
+
+Every number reported in the manuscript is generated by script directly from the study's
+result files, and we have made every figure and table reproducible from that pipeline. We have
+disclosed every limitation we are aware of, including the small cluster counts, the merged
+(all-instrument) ground-truth box convention used by both datasets, and an EndoVis data licence
+provenance question that we flag for resolution before any further redistribution of
+derived materials.
+
+We believe this manuscript is appropriate for *Journal of Imaging*'s readership interested in
+rigorous, honestly reported evaluation of uncertainty-quantification methods in a clinically
+relevant computer vision setting, and we hope the editorial board will find the corrected
+protocol and transparent reporting of negative results a valuable contribution in its own
+right.
+
+Thank you for considering our submission.
+
+Sincerely,
+
+P. Hema, Sakthi Swarrup J
+Indian Institute of Information Technology Sri City, Sri City, Andhra Pradesh, India
+
+[NEEDS-HUMAN: confirm corresponding author and contact details before submission.]

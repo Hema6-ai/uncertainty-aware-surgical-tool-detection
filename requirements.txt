@@ -1,4 +1,5 @@
 ultralytics
+torch
 opencv-python-headless
 scikit-learn
 scipy
@@ -9,3 +10,4 @@ tqdm
 pillow
 albumentations
 numpy
+kaggle

@@ -1,9 +1,36 @@
+# Environments / secrets
+.env
+.env.*
+venv/
+.venv/
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
 .ipynb_checkpoints/
+
+# OS
 .DS_Store
+Thumbs.db
+
+# Logs / caches
+*.log
+.cache/
+
+# Model weights and raw datasets (not redistributed; see README "Dataset access")
+*.pt
+*.pth
+*.onnx
 runs/
 yolo_dataset/
-*.csv
-venv/
-.env
+yolo_dataset_full/
+
+# Scratch / temporary
+temporary/
+temp/
+_scratch/
+
+# Never commit these if present
+conversations/
+agent_logs/
+*.ipynb_checkpoints

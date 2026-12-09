@@ -1,0 +1,33 @@
+\begin{table}[H]
+\caption{Concordance of the 14 findings that survive Holm-Bonferroni correction under the
+merged-box definition against the same 46-comparison family recomputed under the
+any-instrument definition. $\Delta$ is the cluster-bootstrap mean difference; $p$ is the
+Holm-Bonferroni-adjusted (merged-box) or raw (any-instrument) Wilcoxon $p$-value. Full 46-row
+table in Supplementary Materials Section~S4.}
+\label{tab:concordance}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\begin{tabularx}{\textwidth}{XCCC}
+\toprule
+\textbf{Finding} & \textbf{Merged-box $\Delta$ ($p$)} & \textbf{Any-instrument $\Delta$ ($p$)} & \textbf{Verdict}\\
+\midrule
+Deep ensembling, EndoVis/YOLOv8m & $+0.055$ ($5.1\times10^{-5}$) & $-0.001$ ($0.79$) & does not hold\\
+Deep ensembling, EndoVis/YOLOv8s & $+0.054$ ($7.9\times10^{-3}$) & $+0.010$ ($0.37$) & does not hold\\
+Temp.-scaling ECE gain, OpenCAS/YOLOv8m & $+0.107$ ($9.9\times10^{-11}$) & $+0.098$ ($7.2\times10^{-12}$) & holds\\
+Cross-dataset shift, EndoVis/YOLOv8m & $+0.108$ ($1.2\times10^{-11}$) & $+0.084$ ($1.5\times10^{-7}$) & holds\\
+Cross-dataset shift, EndoVis/YOLOv8s & $+0.109$ ($5.5\times10^{-12}$) & $+0.046$ ($1.9\times10^{-3}$) & does not hold\\
+Cross-dataset shift, OpenCAS/YOLOv8m & $+0.185$ ($2.1\times10^{-11}$) & $+0.108$ ($3.9\times10^{-11}$) & holds\\
+Cross-dataset shift, OpenCAS/YOLOv8s & $+0.194$ ($1.8\times10^{-12}$) & $+0.111$ ($8.9\times10^{-11}$) & holds\\
+Illumination sev.\ 3, EndoVis (pooled) & $+0.150$ ($2.0\times10^{-22}$) & $+0.090$ ($3.6\times10^{-6}$) & holds\\
+Noise sev.\ 3, EndoVis (pooled) & $+0.194$ ($6.0\times10^{-37}$) & $+0.174$ ($2.3\times10^{-19}$) & holds\\
+Occlusion sev.\ 3, EndoVis (pooled) & $+0.104$ ($1.1\times10^{-10}$) & $+0.042$ ($0.073$) & does not hold\\
+Smoke sev.\ 3, EndoVis (pooled) & $+0.092$ ($1.7\times10^{-15}$) & $+0.094$ ($2.6\times10^{-6}$) & holds\\
+Illumination sev.\ 3, OpenCAS (pooled) & $+0.113$ ($1.4\times10^{-9}$) & $+0.172$ ($3.0\times10^{-13}$) & holds\\
+Occlusion sev.\ 3, OpenCAS (pooled) & $+0.116$ ($5.3\times10^{-11}$) & $+0.159$ ($9.7\times10^{-18}$) & holds\\
+TTA variance vs.\ chance (pooled) & $+0.043$ ($2.5\times10^{-9}$) & $+0.034$ ($4.4\times10^{-7}$) & holds\\
+\bottomrule
+\end{tabularx}
+\\[2pt]\footnotesize 10/14 merged-box findings hold under any-instrument re-scoring; 4/14 (both
+ensembling cells, EndoVis/YOLOv8s cross-dataset shift, EndoVis Occlusion) do not. Per-prediction
+records for both definitions are archived in the study repository (Supplementary Materials
+Section~S4).
+\end{table}

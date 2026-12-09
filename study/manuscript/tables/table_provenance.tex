@@ -1,0 +1,14 @@
+\begin{table}[H]
+\caption{Dataset provenance, licence, and redistribution status.}
+\label{tab:provenance}
+\newcolumntype{L}{>{\raggedright\arraybackslash\footnotesize}X}
+\begin{tabularx}{\textwidth}{LLLL}
+\toprule
+\textbf{Dataset} & \textbf{Source} & \textbf{Licence} & \textbf{Redistribution status}\\
+\midrule
+OpenCAS & Rebuilt for this study from locally available raw frames and instrument masks & Not separately licensed by the original source; redistributed here as part of the study repository & Included in the study repository as rebuilt YOLO-format data\\
+EndoVis 2017 & Two public Kaggle mirrors of the Robotic Instrument Segmentation Challenge~\cite{allan2019} (raw frames; instrument masks) & \textbf{Unknown} on both Kaggle mirrors used; the authoritative official release gates data behind registration with its own terms & \textbf{Not redistributed} -- not included in the study repository; obtain from the official Challenge release or the cited Kaggle mirrors directly, subject to their own terms\\
+\bottomrule
+\end{tabularx}
+\\[2pt]\footnotesize See Section~\ref{sec:limitations} and NEEDS-HUMAN.md for the recommendation to re-source EndoVis from the official release before any further redistribution.
+\end{table}

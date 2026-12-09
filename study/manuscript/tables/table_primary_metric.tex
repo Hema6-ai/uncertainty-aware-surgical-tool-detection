@@ -1,0 +1,27 @@
+\begin{table}[H]
+\caption{Primary metric (error-detection AUROC), mean $\pm$ std pooled across held-out sequences and 5 seeds.}
+\label{tab:primary}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\begin{tabularx}{\textwidth}{CCCCC}
+\toprule
+\textbf{Dataset} & \textbf{Arch.} & $\boldsymbol{\lambda}$ & \textbf{n} & \textbf{AUROC (mean $\pm$ std)}\\
+\midrule
+endovis & yolov8m & 0 & 40 & 0.677 $\pm$ 0.147\\
+endovis & yolov8m & 0.05 & 40 & 0.691 $\pm$ 0.159\\
+endovis & yolov8m & 0.1 & 40 & 0.654 $\pm$ 0.150\\
+endovis & yolov8m & 0.2 & 40 & 0.683 $\pm$ 0.157\\
+endovis & yolov8s & 0 & 40 & 0.692 $\pm$ 0.124\\
+endovis & yolov8s & 0.05 & 40 & 0.694 $\pm$ 0.159\\
+endovis & yolov8s & 0.1 & 40 & 0.699 $\pm$ 0.177\\
+endovis & yolov8s & 0.2 & 40 & 0.705 $\pm$ 0.148\\
+opencas & yolov8m & 0 & 20 & 0.646 $\pm$ 0.121\\
+opencas & yolov8m & 0.05 & 20 & 0.674 $\pm$ 0.094\\
+opencas & yolov8m & 0.1 & 20 & 0.675 $\pm$ 0.105\\
+opencas & yolov8m & 0.2 & 20 & 0.641 $\pm$ 0.115\\
+opencas & yolov8s & 0 & 20 & 0.696 $\pm$ 0.109\\
+opencas & yolov8s & 0.05 & 20 & 0.711 $\pm$ 0.116\\
+opencas & yolov8s & 0.1 & 20 & 0.688 $\pm$ 0.105\\
+opencas & yolov8s & 0.2 & 20 & 0.694 $\pm$ 0.126\\
+\bottomrule
+\end{tabularx}
+\end{table}

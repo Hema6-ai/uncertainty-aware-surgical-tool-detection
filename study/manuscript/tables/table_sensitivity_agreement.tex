@@ -1,0 +1,17 @@
+\begin{table}[H]
+\caption{Per-prediction agreement between the merged-box and any-instrument correctness labels (IoU $\geq 0.5$), pooled across all 30{,}120 scored predictions.}
+\label{tab:sens_agreement}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\begin{tabularx}{\textwidth}{Xcc}
+\toprule
+ & \textbf{n} & \textbf{\% of all predictions}\\
+\midrule
+Both correct & 6{,}171 & 20.5\%\\
+Both wrong & 5{,}063 & 16.8\%\\
+Merged-correct, any-instrument-wrong & 18{,}103 & 60.1\%\\
+Any-instrument-correct, merged-wrong & 783 & 2.6\%\\
+\midrule
+Agreement rate (both correct or both wrong) & \multicolumn{2}{c}{37.3\%}\\
+\bottomrule
+\end{tabularx}
+\end{table}

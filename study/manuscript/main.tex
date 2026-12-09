@@ -1,0 +1,886 @@
+%  LaTeX support: latex@mdpi.com
+\documentclass[jimaging,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+
+\Title{Uncertainty Quantification for YOLO-Based Surgical Tool Detection: A Sequence-Grouped Evaluation with a Pre-Specified Analysis Protocol and Mostly Negative Results}
+
+\newcommand{\orcidauthorA}{0009-0000-6870-8548}
+
+\Author{P. Hema \textsuperscript{1}\orcidA{} and Sakthi Swarrup J \textsuperscript{1,}*}
+
+\AuthorNames{P. Hema and Sakthi Swarrup J}
+
+\address{%
+\textsuperscript{1} \quad Indian Institute of Information Technology Sri City, Sri City, Andhra Pradesh, India}
+
+\corres{Correspondence: [NEEDS-HUMAN: corresponding author email]}
+
+\abstract{Confidence-based failure detection is attractive for computer-assisted surgery: an
+overconfident wrong detection is more dangerous than one flagged as uncertain. An earlier
+unpublished version of this work reported near-perfect error detection for YOLO-based tool
+detection, but that came from tuning a confidence threshold on the same data used to report
+it. We re-evaluate six uncertainty-quantification methods for YOLOv8s/YOLOv8m on two
+laparoscopic datasets (OpenCAS, 4 sequences; EndoVis 2017, 8 sequences), with threshold-free
+AUROC and Holm-Bonferroni correction across 46 comparisons; 14 survive under the datasets'
+merged-instrument box label. That label is lenient enough that a full-frame prediction alone
+scores IoU~$\geq$~0.5 on 62.6\% of EndoVis frames and 23.75\% of OpenCAS frames, so we
+re-scored all 30{,}120 predictions against individual-instrument boxes. Under this
+any-instrument definition, EndoVis/YOLOv8s error detection falls to near chance (mean AUROC
+0.548), and 4 of the 14 merged-box findings, including ensembling's EndoVis benefit, do not
+hold. Cross-dataset shift, most perturbations, a temperature-scaling calibration gain,
+and a Monte Carlo Dropout/test-time-augmentation variance contrast hold under both
+definitions; label smoothing and architecture choice stay null. Most uncertainty-quantification
+techniques tested do not improve error detection at this scale; we report this as a cautionary
+evaluation.}
+
+\keyword{uncertainty quantification; surgical tool detection; YOLOv8; calibration; conformal prediction; deep ensembles; Monte Carlo Dropout; reproducibility; negative results}
+
+\begin{document}
+
+\section{Introduction}
+\label{sec:intro}
+
+In computer-assisted and robotic surgery, an object detector that is confidently wrong is
+more dangerous than one that is uncertain and says so: a false detection accepted without
+question can mislead an automated overlay or a check-listing system, while the same error
+flagged as low-confidence can be routed to a human for review \cite{mascagni2024,kovoor2024}.
+Whether a detector's own confidence score is actually a trustworthy signal of its own
+correctness is therefore a question with direct safety relevance. Calls for auditing,
+monitoring, and clearly defined abandonment criteria for surgical AI tools are already part
+of the clinical-governance literature \cite{kovoor2024,mascagni2024}, and confidence-based
+error detection is one candidate mechanism such monitoring could rely on, provided it is
+itself reliable.
+
+An earlier version of this work, evaluating the same question on YOLO-based laparoscopic
+instrument detection and framing label smoothing as the key enabler of a reported near-perfect
+error-detection AUROC, was submitted elsewhere, desk-rejected without peer review, and remains
+unpublished. An internal audit prompted by that rejection found the reported result was an
+artifact of the evaluation protocol itself, not of label smoothing (full account in the cover
+letter accompanying this submission). Every numeric claim from that earlier, unpublished
+version is treated as void until independently reproduced under a protocol that forecloses the
+mechanism that produced the original error, which is what this paper does.
+
+This paper is that reproduction, extended well beyond the original work's scope. We committed
+to a pre-specified analysis protocol (Section~\ref{sec:methods}) to the study repository
+before any training run, with deviations from it documented as they occurred: a
+threshold-free primary metric, strictly sequence-grouped data splits with no frame from any
+sequence appearing in more than one split under any condition, 5 training seeds reported as
+mean $\pm$ std with no best-seed selection, and confidence intervals resampled by sequence
+rather than by image. We state plainly that this resampling is an approximation rather than a
+large-sample guarantee: OpenCAS contributes only 4 independent held-out sequences and EndoVis
+8, so every cluster-bootstrap interval in this paper is built from a small number of clusters
+and should be read with that limit in mind. We then evaluate six
+uncertainty-quantification methods --- native confidence, temperature scaling, deep
+ensembling, Monte Carlo Dropout, test-time augmentation, and split-conformal prediction ---
+across two architectures (YOLOv8s, YOLOv8m), two datasets, label smoothing at four strengths,
+synthetic perturbations at three severities each, and genuine cross-dataset distribution
+shift: 240 training runs per architecture, 60 additional Monte Carlo Dropout runs, and
+evaluation-only passes (no retraining) covering 480 trained checkpoints under cross-dataset
+shift, 18 perturbation conditions, and 5 test-time-augmentation views each.
+
+The result is not a new state-of-the-art uncertainty method. Of 46 pre-specified statistical
+comparisons, corrected for multiple testing, 14 survive under the merged-box error definition;
+re-scored against individual-instrument boxes as a sensitivity check (Section
+\ref{sec:sensitivity}), 10 of those 14 hold. The clearest positive findings that hold under
+both definitions are narrower than the field's general intuitions would suggest: temperature
+scaling meaningfully improves calibration only for the larger backbone on the smaller dataset,
+and test-time augmentation's variance signal is weakly but genuinely above chance. Deep
+ensembling appears to help on EndoVis but not OpenCAS under the merged-box definition, but this
+benefit does not survive the any-instrument re-scoring, so we do not count it among the study's
+robust findings. The clearest negative findings directly
+contradict assumptions the earlier unpublished version's argument rested on: label smoothing
+has no measurable effect on error detection at any strength we tested, on either architecture,
+on either dataset; a larger backbone does not improve error-detection reliability; and Monte
+Carlo Dropout's variance signal, the one thing that distinguishes it from a single
+deterministic forward pass, is statistically indistinguishable from chance at this task and
+data scale. We report this honestly, as a cautionary evaluation rather than a method
+proposal, because per our protocol's commitment, if a result contradicts a prior claim, the
+claim is changed and not the result.
+
+\section{Related Work}
+\label{sec:related}
+
+Surgical instrument detection with recent YOLO variants is an active application area. Ran
+et al. \cite{ran2023} proposed an improved YOLOv7x with a RepLK backbone block for surgical
+instrument counting, reporting AP50 of 99.1\% on their own 26-class OSI26 dataset. Tran et al.
+\cite{tran2023} trained and compared four YOLOv8 variants for laparoscopic tool detection,
+reporting mean AP50 above 95.6\% across classes. Two recent systematic reviews
+\cite{ahmed2024,rueckert2024} survey deep learning for surgical instrument recognition and
+segmentation broadly and both flag the need for more attention to model robustness and
+environmental variation, rather than accuracy alone, as the field matures. To our knowledge,
+none of this work evaluates whether the detector's confidence score is itself a reliable
+signal of correctness; all report only standard detection or segmentation metrics, which is
+the gap this study addresses. Newer YOLO architectures (YOLOv9 \cite{wang2024yolov9}, YOLOv10
+\cite{wang2024yolov10}) continue this accuracy/throughput-focused trajectory without
+addressing confidence reliability either.
+
+On the calibration side, label smoothing continues to be actively studied, though recent work
+complicates the simple story that more smoothing means better calibration. Park et al.
+\cite{park2023acls} and Liu et al. \cite{liu2023class} both propose adaptive, class- or
+sample-conditional variants of label smoothing for classification, motivated by evidence that
+a single fixed smoothing strength is not uniformly beneficial across classes or confidence
+regimes. Murugesan et al. \cite{murugesan2023} extend margin-based label smoothing to
+segmentation calibration and report consistent ECE improvements over fixed smoothing on
+multiple medical segmentation benchmarks. None of this work tests label smoothing's effect on
+a detector's error-detection AUROC specifically, and none is on surgical data; our null
+finding for plain, fixed-strength label smoothing on error-detection AUROC is a different, and
+more basic, question than the calibration-metric improvements these papers report for their
+own more elaborate variants.
+
+For Monte Carlo Dropout, Lemay et al. \cite{lemay2022} report that MC-Dropout predictions are
+better calibrated and more repeatable than single deterministic passes in a medical
+classification setting, consistent with the broader literature's expectation that sampling
+under dropout should produce a useful uncertainty signal. Our finding that MC-Dropout's
+\emph{variance} is indistinguishable from chance as an error detector for this detection task
+(Section~\ref{sec:results}) is a stronger negative result than a calibration-only comparison
+would show, because variance is the one quantity a single deterministic pass cannot produce at
+all. Huseljic et al. \cite{huseljic2024} systematically evaluate calibration across several
+pretrained object detectors and report that calibration quality varies substantially by
+architecture and is not a property that transfers predictably between models, consistent with
+the architecture-dependence we observe for temperature scaling.
+
+For deep ensembles in detection specifically, Mbey Akola and Franchi \cite{akola2023} target
+making ensembling for object detectors more practical without the full cost of independently
+retraining every head; a related spread-over-time ensembling idea \cite{meding2023} targets
+the same cost problem in a classification setting. These works largely take ensembling's
+\emph{benefit} as given and focus on its \emph{cost}; our contribution is the opposite
+emphasis --- we show that the benefit is not guaranteed on every dataset a practitioner might
+apply it to, and we directly test, rather than merely assert, the most obvious explanation
+for why: whether the EndoVis/OpenCAS asymmetry tracks test-set size. It does not
+(Section~\ref{sec:results}). Training-set size and the fixed epoch budget used across both
+datasets remain untested alternative hypotheses for this asymmetry.
+
+For test-time augmentation, Seth et al. \cite{seth2022} and Sherkatghanad et al.
+\cite{sherkatghanad2024} both use TTA-based ensembling for medical image classification
+uncertainty, reporting improved calibration from averaging augmented predictions; neither
+isolates the TTA \emph{variance} signal specifically as an error detector the way we do here,
+and neither is on a detection task.
+
+Split-conformal prediction for object detection has seen concentrated recent attention.
+Vovk, Gammerman, and Shafer's original framework \cite{vovk2005}, accessibly summarized by
+Angelopoulos and Bates \cite{angelopoulos2021}, underlies the guarantee split-conformal
+methods rely on. Andéol et al. \cite{andeol2023} apply conformal risk control to railway
+signal detection, and Timans et al. \cite{timans2024} propose an adaptive two-step conformal
+procedure for bounding-box uncertainty, both reporting the method's core attraction: a
+finite-sample coverage guarantee under exchangeability. Our result --- substantial
+undercoverage (observed 80--83\% against a 90\% nominal target) that only partially corrects
+under a sequence-aware (Mondrian) calibration variant --- is a direct empirical test of what
+happens when that exchangeability assumption is violated by genuine cross-sequence
+distribution shift within a single surgical dataset, a failure mode neither of these papers'
+evaluation settings directly probes.
+
+Finally, on distribution shift itself, Yoon et al.'s survey of domain generalization for
+medical image analysis \cite{yoon2023} catalogs data-, feature-, model-, and analysis-level
+mitigation strategies, underscoring that cross-domain degradation is a known and actively
+studied problem in medical imaging broadly. Our cross-dataset shift result --- among the
+largest effect sizes in this entire study, training on one of OpenCAS/EndoVis and evaluating
+on the other, surviving correction in all four architecture/dataset combinations tested --- is
+a concrete, quantified instance of that general problem for confidence-based error detection
+specifically. We checked, rather than assumed, how raw localization and confidence's
+error-detection ability degrade relative to each other under this shift
+(Section~\ref{sec:results}): on EndoVis, mean IoU falls by roughly half while AUROC falls by
+only $\sim$16\% in relative terms, so raw localization in fact degrades \emph{more} than
+confidence's discrimination ability; on OpenCAS the two degrade by comparable relative amounts
+($\sim$25\% IoU, $\sim$28\% AUROC). We therefore do not claim a consistent direction for this
+asymmetry across datasets.
+
+\section{Materials and Methods}
+\label{sec:methods}
+
+\subsection{Pre-Specified Analysis Protocol and Commitment}
+
+The full protocol, including every deviation documented as the study progressed and the
+reasoning behind each, is maintained in \texttt{study/PREREG.md} of the study repository and
+was committed there before any training run; it was not deposited in a public trial registry.
+Its central commitment, honored throughout: if a result under this protocol contradicts a
+claim from the earlier unpublished version, the claim is changed, not the result. No number in
+this paper is hand-typed; every table here is generated by script directly from a results file
+(see the Data Availability Statement).
+
+\subsection{Datasets and Provenance}
+
+Table~\ref{tab:provenance} summarizes the source, licence, and redistribution status of both
+datasets. \textbf{OpenCAS} comprises 160 annotated laparoscopic frames across four operative
+sequences (OP1--OP4, 40 frames each), rebuilt into YOLO format for this study with sequence
+identity retained throughout. \textbf{EndoVis 2017} \cite{allan2019} is the Robotic Instrument
+Segmentation Challenge dataset; the two publicly available Kaggle mirrors used here contain
+sequences 1--8 only (not the official 1--10 test split), subsampled deterministically to every
+3rd frame per sequence (593 frames total, $\sim$69--75 per sequence) after dropping frames
+with an all-background mask. Both datasets use the same single-class, all-instruments-merged
+annotation convention: every frame's ground-truth box is the single rectangle enclosing the
+union of every visible instrument's pixel extent in that frame, not a box around any one
+instrument individually (see Section~\ref{sec:limitations} for why this materially affects
+how a specific failure case in Section~\ref{sec:results} should be read). Every model in this
+study was trained to regress this merged box; the any-instrument correctness label introduced
+in Section~\ref{sec:sensitivity} is a \emph{post-hoc re-scoring of these same merged-box-trained
+predictions} against each individual instrument's own annotation, not an alternative training
+target, and no model here was ever trained or fine-tuned to predict individual-instrument
+boxes.
+
+\input{tables/table_provenance.tex}
+
+\subsection{Splitting}
+
+Both datasets use nested leave-one-sequence-out cross-validation: for each outer fold, the
+held-out sequence is touched exactly once, for that fold's final test metrics; the confidence
+threshold $\tau$ and the temperature-scaling parameter are both fit using only an inner 20\%
+validation split of the \emph{other} sequences in that fold, never the held-out sequence. No
+frame from any sequence appears in more than one split under any condition. OpenCAS's
+held-out test set is exactly 40 images on every fold; EndoVis's is 69--75 images depending on
+fold. Per-split image counts and sequence identities are printed and saved for every split
+used.
+
+\subsection{Training}
+
+Architectures: YOLOv8s and YOLOv8m \cite{jocher2023}, trained from the same pretrained COCO
+initialization. Label smoothing $\lambda \in \{0, 0.05, 0.1, 0.2\}$ is applied via a direct
+patch to the foreground-anchor targets inside the detection loss (not Ultralytics' own
+\texttt{label\_smoothing} training argument, which the installed framework version silently
+drops and never applies, confirmed by inspecting each checkpoint's own saved training
+configuration). OpenCAS trains for 150 epochs; EndoVis trains for 28 epochs, chosen to match
+total SGD steps across the two datasets' very different per-fold image counts rather than
+matching epoch count. Every (dataset, held-out sequence, seed, $\lambda$, architecture) cell
+is trained independently; 5 seeds per cell, no best-seed selection, ever.
+
+\subsection{Uncertainty Methods Compared}
+
+\textbf{Native confidence} is the detector's own raw output. \textbf{Temperature scaling}
+\cite{guo2017} fits a single scalar temperature on the inner-validation split only.
+\textbf{Deep ensembling} \cite{lakshminarayanan2017} averages confidence across the 5
+genuinely independently-trained seeds for a given cell, with box selection by the
+highest-confidence member (true weighted box fusion was not reconstructable post hoc, since
+only each seed's single highest-confidence box's scalar confidence and IoU were persisted, not
+its coordinates). \textbf{Monte Carlo Dropout} \cite{gal2016} inserts dropout before the
+detection head, trains with it active (not injected only at inference, which would not reflect
+what the model actually learned under dropout), and samples 10 stochastic forward passes at
+test time; the mean confidence across passes and the variance across passes are both evaluated
+as candidate uncertainty signals. \textbf{Test-time augmentation (TTA)} evaluates 5 views per
+image (original, horizontal flip, brighter, darker, slight blur), chosen so that only the flip
+view requires a coordinate transform to keep IoU computation correct; TTA-mean-confidence and
+negated TTA-variance are both evaluated as candidate signals, directly analogous to
+MC-Dropout's two candidate signals. \textbf{Split-conformal prediction} \cite{vovk2005,
+angelopoulos2021} calibrates a confidence threshold on the inner-validation split targeting
+90\% nominal coverage, with empirical coverage reported on the genuinely held-out test
+sequence; a sequence-aware (Mondrian) variant is also tested, computing a separate threshold
+per training sequence present in the calibration set and taking the most conservative (maximum)
+across them, to test whether cross-sequence distribution shift within a fold (rather than only
+between datasets) explains part of the observed undercoverage.
+
+\subsection{Robustness Evaluation}
+
+\textbf{Perturbations}: 6 types (blur, Gaussian noise, synthetic occlusion, illumination
+shift, smoke simulation, motion blur) at 3 severities each, applied to each checkpoint's own
+held-out test images; none moves the annotated object, so ground-truth boxes are unchanged.
+\textbf{Cross-dataset shift}: every checkpoint trained on one dataset is evaluated on every
+image of the \emph{other} dataset (not a held-out fold of it), isolating genuine out-of-domain
+generalization from the LOSO protocol's within-dataset held-out sequences.
+\textbf{Test-set-size hypothesis test}: to test, rather than assert, whether the ensembling
+effect tracks test-set size, every EndoVis held-out sequence's test set (69--75 images) is
+repeatedly subsampled without replacement down to exactly 40 images (matching OpenCAS's fixed
+test-set size on every fold) across 200 independent random draws, and the ensemble-size curve
+is recomputed on each subsample. All robustness and hypothesis-test evaluations reuse
+already-trained checkpoints; no model is retrained for this section.
+
+\subsection{Statistics}
+
+The primary metric is threshold-free error-detection AUROC: can raw confidence rank correct
+(IoU~$\geq$~0.5) predictions above incorrect ones, computed with no threshold search on the
+evaluation side. Secondary metrics include AUPR, AURC and selective risk at fixed coverage
+levels, detection-aware ECE, Brier score, confident-wrong rate, and mAP at IoU 0.50 and
+averaged over 0.50:0.05:0.95 (in this study's single-highest-confidence-box-per-image
+evaluation convention, this reduces to a simple per-image hit/miss rate at each IoU
+threshold).
+Paired comparisons use both plain Wilcoxon signed-rank \cite{wilcoxon1945} and a cluster
+bootstrap \cite{efron1993} resampling whole held-out sequences (10{,}000 resamples), reported
+together because they can disagree; per the protocol's sequence-resampling rule, the
+cluster-bootstrap confidence interval is treated as primary, with the caveat stated in
+Section~\ref{sec:intro} that only 4 (OpenCAS) or 8 (EndoVis) independent clusters are available
+to resample from. Across all 46 comparisons tested in this study, Holm-Bonferroni correction
+\cite{holm1979} is applied to the Wilcoxon $p$-values; a finding is called significant in this
+paper only where \emph{both} the bootstrap CI excludes 0 \emph{and} the Holm-adjusted Wilcoxon
+$p<0.05$. One-sample tests against chance (AUROC~=~0.5) for the two variance-based signals use
+the same cluster-bootstrap machinery, treating (AUROC~$-$~0.5) as the resampled quantity.
+
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:grid} summarizes the completed experimental grid. Table~\ref{tab:primary}
+reports the primary metric for every (dataset, architecture, $\lambda$) cell.
+
+\input{tables/table_grid.tex}
+\input{tables/table_primary_metric.tex}
+
+\subsection{Which Findings Survive Multiple-Comparison Correction}
+
+Of 46 pre-specified statistical comparisons, 14 survive both the cluster-bootstrap-excludes-0
+criterion and Holm-Bonferroni-corrected Wilcoxon significance (Table~\ref{tab:corrected}).
+Several findings that look significant from an uncorrected Wilcoxon $p$-value alone do not
+survive this correction --- most notably, the YOLOv8m-vs-YOLOv8s architecture effect on
+OpenCAS (bootstrap CI excludes 0, but Holm-adjusted $p=0.88$) and all three of the
+temperature-scaling-on-YOLOv8s/YOLOv8m-on-EndoVis ECE comparisons (small raw Wilcoxon $p$, but
+bootstrap CI crosses 0 in every case) --- illustrating concretely why the sequence-resampling
+rule and the correction were both fixed in the protocol before seeing results.
+
+\input{tables/table_corrected_findings.tex}
+
+\subsection{Label Smoothing Has No Effect on Error-Detection AUROC}
+
+Across all 12 (dataset $\times$ architecture $\times$ nonzero-$\lambda$) comparisons against
+the $\lambda=0$ baseline, no comparison reaches significance (all raw Wilcoxon $p>0.27$;
+largest $|$mean difference$| = 0.029$). This directly contradicts the earlier unpublished
+version's central claim that label smoothing was the critical enabler of improved
+error-detection performance, and the null result reproduces independently on both
+architectures tested.
+
+\subsection{Deep Ensembling Helps on EndoVis, Not OpenCAS --- and the Benefit Does Not Track
+Test-Set Size}
+
+5-seed ensembling significantly improves AUROC on EndoVis on both architectures (YOLOv8s:
+mean~$+0.054$, 95\%~CI~$[0.025,0.081]$; YOLOv8m: mean~$+0.055$, CI~$[0.033,0.075]$; both
+survive correction) but not on OpenCAS on either architecture (both mean differences negative,
+both CIs cross~0). We hypothesized this tracks test-set size (OpenCAS's fixed 40-image test
+sets vs.\ EndoVis's 69--75) rather than being a dataset-specific property of EndoVis itself,
+and tested this directly by subsampling every EndoVis held-out sequence's test set down to
+exactly 40 images (200 random draws) and recomputing the ensemble-size curve
+(Table~\ref{tab:subsample}). The test-set-size hypothesis is not supported: the M=1$\to$M=5
+gain on EndoVis is essentially unchanged after subsampling to OpenCAS's exact test-set size
+(YOLOv8m: $+0.055$ full-size vs.\ $+0.055$ subsampled; YOLOv8s: $+0.054$ full-size vs.\ $+0.056$
+subsampled), while OpenCAS's own native curve at its native size still shows no gain from
+ensembling (if anything a decline: YOLOv8m $-0.035$, YOLOv8s $-0.029$ from M=1 to M=5). We
+therefore reject test-set size as the explanation for the EndoVis/OpenCAS asymmetry and treat
+the dataset-specific difference in whether ensembling helps as an open question rather than one
+resolved by this experiment. This EndoVis benefit is itself sensitive to the merged-box error
+definition used throughout this section: re-scored against individual-instrument boxes
+(Section~\ref{sec:sensitivity}, Table~\ref{tab:concordance}), it does not survive correction on
+either architecture, so we do not count it among the study's robust findings.
+
+\input{tables/table_subsample.tex}
+
+\subsection{A Larger Backbone Does Not Improve, and May Hurt, Error Detection}
+
+At $\lambda=0$, switching from YOLOv8s to YOLOv8m has no significant effect on EndoVis
+(mean~$-0.015$, CI crosses~0) and, before correction, appears to hurt AUROC on OpenCAS
+(mean~$-0.050$, 95\%~CI~$[-0.088,-0.014]$); this does not survive Holm-Bonferroni correction
+across the full comparison family (adjusted $p=0.88$), so we treat it as an unconfirmed
+hypothesis rather than a finding: the larger backbone \emph{may} overfit OpenCAS's much
+smaller per-fold training set ($\sim$96 images) relative to its own capacity, but this study
+does not establish that mechanism, only the uncorrected association. Either way, there is no
+evidence in this study that the larger backbone improves error-detection reliability.
+
+\subsection{Monte Carlo Dropout's Variance Is Indistinguishable from Chance; Test-Time
+Augmentation's Is Weakly Above Chance}
+
+MC-Dropout's mean-of-10-passes confidence is statistically indistinguishable from native
+single-pass confidence on both datasets (both CIs cross~0). Its variance across passes ---
+the one signal a single deterministic pass cannot produce --- used alone as an
+error-detection score, tested directly against chance (AUROC~=~0.5) with the same
+cluster-bootstrap procedure used throughout this paper, is \textbf{not} distinguishable from
+chance (mean~$-0.003$, 95\%~CI~$[-0.041,0.032]$, crosses~0). Test-time augmentation's
+analogous variance signal, tested the same way, \textbf{is} statistically distinguishable from
+chance and survives Holm-Bonferroni correction (mean~$+0.043$, 95\%~CI~$[0.011,0.072]$,
+Holm-adjusted $p=2.5\times10^{-9}$) --- modest in magnitude (mean AUROC~0.543) but a genuine,
+tested, confirmed effect, unlike MC-Dropout's. We offer, as an untested hypothesis rather than
+an established mechanism, one possible explanation: TTA's variance arises from genuine
+external perturbations of the input, while MC-Dropout's arises from internal stochasticity of
+a network never explicitly trained to represent its own uncertainty beyond what dropout
+happens to induce; we did not design an experiment capable of distinguishing this explanation
+from other possible causes of the difference.
+
+\subsection{Temperature Scaling: Architecture-Dependent, Mostly Fragile}
+
+For YOLOv8s, temperature scaling's effect on ECE is genuinely ambiguous once
+sequence-clustering is respected (both datasets' bootstrap CIs cross~0, with OpenCAS's point
+estimate even negative). For YOLOv8m, the picture diverges sharply by dataset: on EndoVis, the
+same bootstrap-crosses-0 pattern as YOLOv8s repeats; on OpenCAS, temperature scaling
+substantially improves calibration (mean $\Delta$ECE $+0.107$, 95\% CI $[0.072,0.143]$,
+surviving Holm-Bonferroni correction) --- the only calibration result in this entire study
+that survives sequence-level clustering, and it appears on exactly one of the four
+dataset/architecture combinations tested.
+
+\subsection{Cross-Dataset Shift Is Among the Largest Effects in This Study}
+
+\begin{sloppypar}
+Table~\ref{tab:crossdataset} reports the cross-dataset shift results. All four dataset
+$\times$ architecture combinations show a large, significant absolute AUROC drop under shift,
+ranging from 0.108 (EndoVis, YOLOv8m) to 0.194 (OpenCAS, YOLOv8s), surviving correction in
+every case --- among the largest effect sizes of any comparison in this study. Relative to each
+cell's own in-domain AUROC (Table~\ref{tab:primary}: 0.676--0.698 across the four
+dataset$\times$architecture combinations), this is a $\sim$16\% relative AUROC drop on EndoVis
+(0.108/0.676 and 0.109/0.698) and a $\sim$28\% relative drop on OpenCAS (0.185/0.659 and
+0.194/0.697). We checked, rather than assumed, how raw localization (mean IoU) degrades
+relative to confidence's error-detection ability (AUROC) under the same shift (full numbers in
+the study repository's results archive): on EndoVis, mean IoU drops
+from 0.708 in-domain to about 0.345 cross-dataset (a $\sim$50\% relative drop), more than
+\emph{triple} AUROC's $\sim$16\% relative drop; on OpenCAS, mean IoU drops from about 0.59 to
+0.43 ($\sim$25\% relative), comparable to AUROC's $\sim$28\% relative drop. Raw localization
+therefore degrades \emph{more}, not less, than confidence's discrimination ability on EndoVis,
+and by a comparable amount on OpenCAS --- the opposite of, or at best no support for, a claim
+that detection is more robust to distribution shift than confidence is. What the AUROC drop
+does show unambiguously is that confidence stops reliably tracking correctness under
+cross-dataset shift, which matches the general finding that predictive uncertainty calibrated
+in-domain does not transfer reliably to shifted data \cite{ovadia2019}.
+\end{sloppypar}
+
+\input{tables/table_cross_dataset.tex}
+
+\subsection{Perturbation Robustness Is Highly Type-Dependent}
+
+Table~\ref{tab:perturbation} reports worst-case (severity 3 of 3) results. Blur and motion
+blur are essentially harmless at every severity on both datasets (several mean drops are even
+slightly negative). Occlusion, noise, and illumination are the most damaging perturbations and
+survive correction in most of the dataset combinations where they are significant; smoke is
+damaging and significant on EndoVis but not OpenCAS, and we note this difference without a
+tested explanation for it.
+
+\input{tables/table_perturbation.tex}
+
+\subsection{Split-Conformal Coverage: Undercovered, Partially Correctable}
+
+Empirical coverage at the nominal 90\% target averages 82.7\% (YOLOv8s) and 80.5\% (YOLOv8m)
+across 240 runs each --- undercoverage consistent with real distribution shift between each
+fold's inner-validation calibration set and its truly held-out test sequence. A sequence-aware
+(Mondrian) calibration variant, which computes a separate threshold per training sequence and
+takes the most conservative across them, improves pooled mean coverage from 81.6\% to 85.0\%
+(improved in 328 of 480 paired cells, worse in 129), a real but partial correction rather than
+a full fix.
+
+\subsection{The Merged-Box Convention Allows a Trivial Full-Frame Box to Score as Correct}
+\label{sec:fullframe}
+
+A constant box covering the entire image frame, with no model and no learning at all, already
+achieves IoU~$\geq$~0.5 against the merged (all-instrument) ground-truth box on 62.6\% of
+EndoVis images and 23.75\% of OpenCAS images; the dataset's own mean ground-truth box does
+even better on EndoVis (70.15\%) but worse on OpenCAS (3.75\%) (table and full discussion in
+Supplementary Materials Section~S3). This is a direct consequence of the merged-box convention
+(Section~\ref{sec:methods}): because the ground-truth box must enclose every visible
+instrument, it frequently spans most of the frame on EndoVis in particular, so a trivial
+full-frame prediction is already a lenient, near-majority-correct answer under this study's own
+IoU~$\geq$~0.5 criterion. This does not by itself show that the trained models' predictions are
+themselves degenerate full-frame boxes --- that question requires the real predicted box
+coordinates and is answered directly by the per-instrument sensitivity analysis in
+Section~\ref{sec:sensitivity}, which confirms it is a genuine, non-hypothetical effect on
+EndoVis (44--45\% of real predictions cover over 80\% of the frame) though box size alone does
+not mechanically predict correctness --- but it does mean that a non-trivial fraction of any
+model's apparent detection accuracy on EndoVis, and to a lesser extent OpenCAS, is attributable
+to the leniency of the task definition itself rather than necessarily to the model
+distinguishing individual instruments from background. We report this finding plainly rather
+than only disclosing the merged-box convention as an abstract limitation, because the actual
+magnitude (a majority of EndoVis images) is large enough to materially qualify every
+error-detection number in this paper.
+
+\subsection{Failure Analysis}
+\label{sec:failureanalysis}
+
+Twelve confidently-wrong cases (confidence~$\geq\tau$, IoU~$<0.5$) were selected to span both
+datasets, both architectures, and three failure categories (most-confident-wrong, near-miss,
+complete miss), with predicted boxes recovered by re-running inference against the
+already-archived checkpoint for exactly that (checkpoint, image) pair (inference only; every
+re-inference exactly reproduced its already-reported confidence and IoU, confirmed before
+trusting any figure). Figure~\ref{fig:failure1} shows a representative case. The green box is
+\emph{not} a single instrument's annotation; per the merged-box convention described in
+Section~\ref{sec:methods}, it is the enclosing rectangle around every instrument visible in the
+frame. The model's highest-confidence detection falls on one real instrument near the frame
+edge, but scores a low IoU (0.065) against the much larger merged box because the merged box
+also spans a second instrument elsewhere in the frame that the model's single predicted box
+does not cover. Given the full-frame-baseline result above (Section~\ref{sec:fullframe}), that
+framing is correct only if the model's own predicted box is itself a reasonable, non-degenerate
+localization of one real instrument rather than a large or near-full-frame box that happens to
+overlap one instrument by construction; we verify this directly in Section~\ref{sec:sensitivity}
+against the real predicted-box geometry for this exact (checkpoint, image) pair and confirm it:
+the predicted box covers only 5.7\% of the frame (small, not degenerate) and scores IoU~0.930
+against the one instrument it detects (an excellent match). This case is a pure
+labelling-convention artifact, not evidence of a degenerate or oversized model prediction.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/fig10.png}
+\caption{A confidently-scored but low-IoU detection (OpenCAS, YOLOv8m, $p=0.979$, IoU$=0.065$).
+The green box is the merged all-instrument ground-truth box (Section~\ref{sec:methods}), not a
+single instrument's annotation; the model's predicted box falls on one real instrument but
+scores a low IoU against the merged box because a second instrument elsewhere in the frame is
+also part of the merged ground truth. This illustrates the merged-box labelling convention's
+effect on the error definition, not a wrong-object detection. Full index of all 12 selected
+cases, with categorization, in the Supplementary Materials.\label{fig:failure1}}
+\end{figure}
+
+\subsection{Per-Instrument Sensitivity Check: Does Rescoring Against Individual Instruments
+Change These Conclusions?}
+\label{sec:sensitivity}
+
+\begin{sloppypar}
+Sections~\ref{sec:fullframe} and \ref{sec:failureanalysis} both identify the same open question: every
+AUROC, ECE, and IoU number reported above is computed against the merged (all-instrument)
+ground-truth box, which is demonstrably lenient on EndoVis. We resolve this directly rather than
+leaving it as an unverified limitation. We re-ran inference with every archived checkpoint used
+in the main study (960 (checkpoint, task) combinations: all native in-domain cells at
+$\lambda=0$ plus the full cross-dataset grid) and rescored each image's highest-confidence
+predicted box by the maximum IoU against any single individual instrument's annotation, rather
+than against the merged box, giving an independent ``any-instrument'' correctness label for
+every one of the 30{,}120 scored predictions in this set (full per-prediction records, analysis
+code, and all derived reports are archived in the study repository; see Supplementary Materials
+Section~S4 for the complete tables).
+
+\textbf{Predicted-box degeneracy (completing Section~\ref{sec:fullframe}).} The trained models'
+own predictions, not just the full-frame dummy baseline, are frequently large on EndoVis: 44.9\%
+(YOLOv8m) and 43.8\% (YOLOv8s) of real EndoVis predictions cover more than 80\% of the frame
+area, versus 1.75\% and 5.1\% on OpenCAS. This confirms that a substantial share of EndoVis
+predictions are themselves near-full-frame, not only the merged ground truth. However, box area
+alone does not mechanically predict merged-box correctness: using predicted area as a
+correctness score gives AUROC~0.42 (YOLOv8m) and 0.40 (YOLOv8s) on EndoVis --- slightly
+\emph{below} chance, meaning larger EndoVis predictions are if anything marginally less likely
+to be scored correct, not more --- and AUROC~0.60/0.51 on OpenCAS. So EndoVis predictions are
+disproportionately large in absolute terms, but this is not a simple ``bigger box wins'' failure
+mode.
+
+\textbf{Does the merged-box convention change which predictions count as correct?} Table
+\ref{tab:sens_agreement} gives the full agreement breakdown across all 30{,}120 predictions.
+The two definitions agree on only 37.3\% of predictions (20.5\% both-correct, 16.8\%
+both-wrong); the dominant disagreement, at 60.1\% of all predictions, is merged-correct but
+any-instrument-wrong --- exactly the leniency direction Section~\ref{sec:fullframe} predicts.
+Only 2.6\% of predictions are any-instrument-correct but merged-wrong. Table~\ref{tab:sens_primary}
+gives the primary AUROC comparison: switching to the any-instrument definition \emph{lowers}
+AUROC on EndoVis (0.677$\to$0.593 YOLOv8m, 0.692$\to$0.548 YOLOv8s) but \emph{raises} it on
+OpenCAS (0.646$\to$0.742 YOLOv8m, 0.696$\to$0.769 YOLOv8s), reversing which dataset looks more
+reliable under the two conventions. Stated plainly: under any-instrument scoring, EndoVis
+YOLOv8s's error-detection AUROC (mean 0.548, SD 0.173 across the 38 scoreable held-out-sequence
+$\times$ seed cells) is \emph{near chance} --- 39\% of its individual cells fall below
+AUROC~0.5 and 47\% fall below 0.55 --- a materially weaker result than the 0.692 merged-box
+AUROC reported for the same architecture and dataset elsewhere in this paper.
+
+\input{tables/table_sensitivity_primary.tex}
+\input{tables/table_sensitivity_agreement.tex}
+
+\textbf{Does each conclusion survive?} We recomputed the \emph{entire} pre-specified
+46-comparison family (Section~\ref{sec:methods}: label smoothing, ensembling pooled across all
+four $\lambda$ values, architecture, MC-Dropout, TTA, temperature-scaling ECE, cross-dataset
+shift, and severity-3 perturbations) under the any-instrument label, using the same
+cluster-bootstrap-by-held-out-sequence, 10{,}000-resample, Holm-Bonferroni protocol applied to
+the merged-box results. Table~\ref{tab:concordance} reports the concordance for all 14 findings
+that survive correction under the merged box; the full 46-row comparison is in Supplementary
+Materials Section~S4. Ten of the 14 hold under any-instrument scoring as well: three of the four
+cross-dataset-shift cells, five of the six significant severity-3 perturbation effects, the
+OpenCAS/YOLOv8m temperature-scaling calibration gain, and the TTA-variance-above-chance result.
+Four do not hold: \textbf{both deep-ensembling findings} (EndoVis/YOLOv8m mean $+0.055\to-0.001$,
+$p$ from $5.1\times10^{-5}$ to $0.79$; EndoVis/YOLOv8s mean $+0.054\to+0.010$, $p$ from
+$7.9\times10^{-3}$ to $0.37$), the EndoVis/YOLOv8s cross-dataset-shift cell, and the EndoVis
+Occlusion perturbation effect. None of the 12 label-smoothing comparisons, the architecture
+comparison, or the MC-Dropout-variance-vs-chance comparison survive correction under either
+definition, so those three null results replicate exactly. Because deep ensembling's EndoVis
+benefit does not hold under any-instrument re-scoring, we do not count it among this study's
+robust findings (Section~\ref{sec:discussion}, Conclusions): the apparent EndoVis/OpenCAS
+asymmetry reported for ensembling under the merged box is a property of that labelling
+convention at least as much as of the datasets or architectures themselves.
+
+\input{tables/table_concordance.tex}
+
+\textbf{The Failure Analysis case (Figure~\ref{fig:failure1}) is resolved.} For the specific
+(checkpoint, image) pair shown in Figure~\ref{fig:failure1} (OpenCAS, YOLOv8m, task 413,
+\texttt{OP1\_img\_20\_raw.png}), the real predicted box has area fraction 0.057 (small, not
+degenerate) and any-instrument IoU 0.930 (an excellent match to the one instrument it detects).
+This confirms the hypothesis Section~\ref{sec:fullframe} left open: this case's low merged-IoU
+score (0.065) is a pure labelling-convention artifact, not evidence of a degenerate or oversized
+model prediction.
+
+In summary, this sensitivity check leaves 10 of the 14 merged-box findings intact (including
+label smoothing's null result, three of four cross-dataset-shift cells, five of six significant
+perturbation effects, the OpenCAS/YOLOv8m calibration gain, and the TTA-variance result),
+removes deep ensembling's EndoVis benefit and the EndoVis/YOLOv8s cross-dataset-shift cell and
+EndoVis Occlusion effect from the study's robust findings, and resolves the
+Figure~\ref{fig:failure1} case as a convention artifact rather than a model failure.
+\end{sloppypar}
+
+\section{Discussion}
+\label{sec:discussion}
+
+The pattern across every uncertainty method tested here is that methods widely reported to
+help elsewhere do not reliably improve error-detection AUROC for YOLO-based surgical tool
+detection at the data scale available to this study. Deep ensembling, the most classical of
+the six methods compared, is the only one whose benefit survives correction on EndoVis under
+the study's primary, pre-specified merged-box error definition, and, as directly tested in
+Section~\ref{sec:results} rather than merely assumed, this is \emph{not} explained by test-set
+size: the benefit persists essentially unchanged when EndoVis's test set is subsampled down to
+OpenCAS's exact size. It does not, however, survive the any-instrument re-scoring in
+Table~\ref{tab:concordance} (EndoVis/YOLOv8m mean $+0.055\to-0.001$; EndoVis/YOLOv8s mean
+$+0.054\to+0.010$; neither significant after correction), so we do not count ensembling's
+EndoVis benefit among this study's robust findings --- it is a property of the merged-box
+labelling convention at least as much as of the dataset or architecture. OpenCAS shows no
+significant ensembling effect, positive or negative, under either box definition once the full
+46-comparison Holm-Bonferroni correction is applied (merged-box $p=1.0$ for both OpenCAS
+architectures), so there is no asymmetry left to explain once the box definition's role is
+accounted for. The training-set size and epoch-budget differences between the two datasets
+remain untested alternative explanations for the raw EndoVis/OpenCAS difference in effect size.
+The architecture comparison is a useful corrective even though it does not survive full
+correction: there is no basis in this data for assuming a larger backbone improves confidence
+reliability.
+
+The MC-Dropout and TTA results together are, we think, the most mechanistically interesting
+pair of findings in this study, though we are careful to separate the \emph{tested} result
+from our \emph{untested} explanation for it. The tested result: MC-Dropout's
+internal-stochasticity variance is statistically indistinguishable from chance, while TTA's
+external-perturbation variance is statistically distinguishable from chance, both confirmed
+by the same one-sample cluster-bootstrap procedure against AUROC~=~0.5. The untested
+hypothesis, offered for future work rather than claimed here: perturbing the input in ways
+that plausibly resemble real nuisance variation may carry more error-detection signal than
+perturbing the network's own internal computation via dropout, for this detector and task ---
+we did not run an experiment that isolates this mechanism from alternative explanations (e.g.,
+the specific augmentations chosen, or the number of stochastic samples used for each method).
+
+The cross-dataset shift result is the clearest practical takeaway for anyone deploying a
+detector like this: a model's in-domain error-detection reliability provides close to no
+assurance about its reliability on a different surgical dataset or setting, even where its raw
+localization still partially works. This should weigh heavily against any claim that a
+confidence-based safety mechanism validated on one dataset will transfer to a different
+clinical setting without re-validation.
+
+\section{Limitations}
+\label{sec:limitations}
+
+\textbf{Cluster count and statistical power.} OpenCAS contributes only 4 independent
+held-out sequences and EndoVis 8. Every cluster-bootstrap confidence interval in this paper is
+built from that few clusters and is an approximation, not a large-sample guarantee; several
+null results (label smoothing, the architecture effect once corrected) may reflect genuinely
+limited statistical power as much as a genuinely zero effect, and a larger-scale replication
+with more independent sequences would strengthen either conclusion. \textbf{The merged-box
+error definition.} Both datasets annotate every frame with a single box enclosing \emph{all}
+visible instruments, not one box per instrument. Every error-detection metric in this study
+(AUROC, ECE, AURC, confident-wrong rate, etc.) is computed against this merged box. As
+Figure~\ref{fig:failure1} shows directly, this means a model that correctly localizes one of
+several instruments in a multi-instrument frame can still score a low IoU purely because the
+merged ground truth also covers instruments the model's single predicted box does not reach
+--- the metric conflates "wrong detection" with "correct detection of an incomplete subset of
+a multi-instrument scene." The magnitude of this is not hypothetical: a constant full-frame
+box, with no model at all, already scores IoU~$\geq$~0.5 against the merged ground truth on
+62.6\% of EndoVis images and 23.75\% of OpenCAS images (Section~\ref{sec:fullframe}), so a
+substantial share of every model's apparent accuracy on this benchmark is attributable to the
+leniency of the merged-box task definition itself. We quantify this directly in
+Section~\ref{sec:sensitivity} by rescoring every one of 30{,}120 predictions against the
+best-matching individual instrument box rather than the merged box: the two definitions agree
+on only 37.3\% of predictions; 10 of the 14 merged-box findings that survive correction hold
+under this alternative definition (Table~\ref{tab:concordance}), including label smoothing's
+null result and three of four cross-dataset-shift cells, but deep ensembling's EndoVis benefit,
+the EndoVis/YOLOv8s cross-dataset-shift cell, and the EndoVis Occlusion perturbation effect do
+not (Section~\ref{sec:sensitivity}). Every model was trained to regress the merged box specifically, so this
+any-instrument re-scoring is a sensitivity analysis of an already-trained model's predictions
+under an alternative correctness definition, not evidence of what a model trained directly
+against individual-instrument boxes would achieve. This is a real and material limitation of
+the error definition used throughout, not a minor annotation quirk, and readers should treat
+every AUROC/ECE/IoU number in this paper as measuring error-detection under this specific (and
+demonstrably lenient)
+convention rather than under a multi-instance detection standard. \textbf{Synthetic perturbations.} The 6 perturbation types
+used are first-order, deterministic approximations of real-world nuisance variation (e.g., a
+uniform white-blend for smoke), not validated against real intraoperative footage under those
+conditions; they should be read as a relative-robustness ranking across types, not as
+predictions of real clinical-condition performance. \textbf{No real-time or deployment
+validation.} This study evaluates offline error-detection quality only; no latency,
+throughput, or human-factors evaluation of how a confidence-based abstention mechanism would
+actually be used by a surgical team was performed. \textbf{Dataset licence provenance.} The
+EndoVis mirrors used here list licence as "unknown" (Table~\ref{tab:provenance}); we recommend
+that any further use of this data re-source it from the official registration-gated release
+rather than rely on the unlicensed Kaggle mirrors used here for convenience in this study.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+\begin{sloppypar}
+Under a pre-specified, sequence-grouped, multiple-comparison-corrected protocol, most
+uncertainty-quantification methods tested here do not reliably improve error-detection AUROC
+for YOLO-based surgical tool detection: label smoothing has no measurable effect at any
+strength on either architecture or dataset, and Monte Carlo Dropout's defining variance signal
+is indistinguishable from chance --- both null results replicate under the any-instrument
+re-scoring described below. Deep ensembling survives full statistical correction on EndoVis
+under the study's primary merged-box definition, for reasons that are not test-set size (we
+tested and rejected that explanation directly), but this benefit does \emph{not} survive
+re-scoring against individual-instrument boxes rather than the merged box (Table
+\ref{tab:concordance}), so we do not count it among this study's robust findings; OpenCAS shows
+no significant ensembling effect under either box definition. The findings that do hold under
+both box definitions are narrower and more conditional than the field's general intuitions about
+these methods would suggest: temperature scaling, for one specific architecture/dataset
+combination, and test-time augmentation's variance signal, weakly but genuinely above chance.
+Among the largest and most consistent effects in the entire study is simple cross-dataset
+distribution shift, not any uncertainty method at all --- significant in three of the four
+architecture/dataset cells under both box definitions (the fourth, EndoVis/YOLOv8s, holds only
+under the merged box): confidence stops reliably tracking correctness under shift, but we
+checked, rather than assumed, how this compares to raw localization and found no support for the
+idea that detection is more robust to shift than confidence is --- on EndoVis raw localization in
+fact degrades more, and on OpenCAS the two degrade by a comparable amount. Because both datasets'
+ground truth merges all instruments into a single box, we additionally re-scored every
+prediction in this study against individual-instrument boxes as a sensitivity analysis (not an
+alternative training target: every model was trained on the merged box) and found that 10 of the
+14 merged-box findings hold under this alternative definition and 4 do not, EndoVis/YOLOv8s
+error detection in particular falling to near chance (mean AUROC 0.548) under any-instrument
+scoring despite a respectable 0.692 under the merged box. We report this as a cautionary
+evaluation, explicit about this study's own limitations (Section~\ref{sec:limitations})
+including the merged-box error definition and the small number of independent sequences
+available: the lesson is not that uncertainty quantification is worthless for this task, but
+that its benefits are specific to the method, architecture, and dataset in ways that must be
+re-verified on the target deployment setting rather than assumed from the general literature.
+\end{sloppypar}
+
+\vspace{6pt}
+
+\authorcontributions{[NEEDS-HUMAN: CRediT contributions statement --- to be completed by the
+authors.]}
+
+\funding{[NEEDS-HUMAN: confirm funding statement --- currently assumed "This research received
+no external funding," to be verified by the authors.]}
+
+\institutionalreview{Not applicable. This study used only publicly available, previously
+collected and de-identified surgical video datasets (OpenCAS, EndoVis 2017); no human subjects
+were recruited and no new clinical data were collected for this work.}
+
+\informedconsent{Not applicable.}
+
+\dataavailability{All code, the pre-specified analysis protocol, generated result files, and
+the full analysis pipeline for this study, including the auto-generated results report this
+paper is drawn from, are available in the public repository and Zenodo snapshot cited below.
+Every number reported in this paper is generated by a script from an archived result file in
+that repository. [NEEDS-HUMAN: insert final public repository URL and Zenodo DOI snapshot
+before submission.] The EndoVis 2017 dataset is
+available from the Robotic Instrument Segmentation Challenge \cite{allan2019}, subject to its
+own data-access terms (Table~\ref{tab:provenance}); OpenCAS, as rebuilt for this study, is
+included in the study repository.}
+
+\acknowledgments{During the preparation of this manuscript and the underlying study, the
+authors used Claude (Anthropic) for the following tasks, under the authors' direction and
+pre-specified protocol: writing and executing training, evaluation, and analysis code;
+launching and monitoring GPU training/evaluation jobs; computing all statistics reported;
+and drafting the text of this manuscript. The authors reviewed and verified all code,
+numerical outputs, and generated text, and take full responsibility for the content of this
+publication.}
+
+\conflictsofinterest{The authors declare no conflicts of interest. [NEEDS-HUMAN: confirm.] The
+funders had no role in the design of the study; in the collection, analyses, or interpretation
+of data; in the writing of the manuscript; or in the decision to publish the results.}
+
+\abbreviations{Abbreviations}{%
+The following abbreviations are used in this manuscript:\\
+\noindent
+\begin{tabular}{@{}ll}
+AUROC & Area Under the Receiver Operating Characteristic curve\\
+AUPR & Area Under the Precision-Recall curve\\
+AURC & Area Under the Risk-Coverage curve\\
+ECE & Expected Calibration Error\\
+IoU & Intersection over Union\\
+LOSO & Leave-One-Sequence-Out (cross-validation)\\
+mAP & mean Average Precision\\
+MC-Dropout & Monte Carlo Dropout\\
+TTA & Test-Time Augmentation\\
+YOLO & You Only Look Once (object detector family)
+\end{tabular}
+}
+
+\begin{adjustwidth}{-\extralength}{0cm}
+
+\reftitle{References}
+
+\begin{thebibliography}{999}
+
+\bibitem{ran2023}
+Ran, B.; Huang, B.; Liang, S.; Hou, Y. Surgical Instrument Detection Algorithm Based on Improved YOLOv7x. \textit{Sensors} \textbf{2023}, \textit{23}, 5037. https://doi.org/10.3390/s23115037.
+
+\bibitem{tran2023}
+Tran, A.L.Q.; Nguyen, D.-T.; Dinh, X.-M. Robust Surgical Tool Detection in Laparoscopic Surgery using YOLOv8 Model. In Proceedings of the 2023 International Conference on System Science and Engineering (ICSSE), Ho Chi Minh City, Vietnam, 27--28 July 2023; pp. 537--542.
+
+\bibitem{ahmed2024}
+Ali Ahmed, F.; Yousef, M.; Ali Ahmed, M.; Ali, H.O.; Mahboob, A.; Ali, H.; Shah, Z.; Aboumarzouk, O.; Al Ansari, A.; Balakrishnan, S. Deep Learning for Surgical Instrument Recognition and Segmentation in Robotic-Assisted Surgeries: A Systematic Review. \textit{Artif. Intell. Rev.} \textbf{2024}, \textit{58}, 1. https://doi.org/10.1007/s10462-024-10979-w.
+
+\bibitem{rueckert2024}
+R\"uckert, T.; R\"uckert, D.; Palm, C. Methods and Datasets for Segmentation of Minimally Invasive Surgical Instruments in Endoscopic Images and Videos: A Review of the State of the Art. \textit{Comput. Biol. Med.} \textbf{2024}, \textit{169}, 107929. https://doi.org/10.1016/j.compbiomed.2024.107929.
+
+\bibitem{wang2024yolov9}
+Wang, C.-Y.; Yeh, I.-H.; Liao, H.-Y.M. YOLOv9: Learning What You Want to Learn Using Programmable Gradient Information. In Proceedings of the European Conference on Computer Vision (ECCV), Milan, Italy, 29 September--4 October 2024.
+
+\bibitem{wang2024yolov10}
+Wang, A.; Chen, H.; Liu, L.; Chen, K.; Lin, Z.; Han, J.; Ding, G. YOLOv10: Real-Time End-to-End Object Detection. In Proceedings of the 38th Conference on Neural Information Processing Systems (NeurIPS), Vancouver, Canada, 9--15 December 2024.
+
+\bibitem{lemay2022}
+Lemay, A.; Hoebel, K.; Bridge, C.P.; Befano, B.; De Sanjos\'e, S.; Egemen, D.; Rodriguez, A.C.; Schiffman, M.; Campbell, J.P.; Kalpathy-Cramer, J. Improving the Repeatability of Deep Learning Models with Monte Carlo Dropout. \textit{npj Digit. Med.} \textbf{2022}, \textit{5}, 174. https://doi.org/10.1038/s41746-022-00709-3.
+
+\bibitem{huseljic2024}
+Huseljic, D.; Herde, M.; Hahn, P.; M\"ujde, M.; Sick, B. Systematic Evaluation of Uncertainty Calibration in Pretrained Object Detectors. \textit{Int. J. Comput. Vis.} \textbf{2025}, \textit{133}, 1033--1047. https://doi.org/10.1007/s11263-024-02219-z.
+
+\bibitem{akola2023}
+Mbey Akola, D.; Franchi, G. How To Effectively Train An Ensemble Of Faster R-CNN Object Detectors To Quantify Uncertainty. \textit{arXiv} \textbf{2023}, arXiv:2310.04829.
+
+\bibitem{meding2023}
+Meding, I.; Bodin, A.; Tonderski, A.; Johnander, J.; Petersson, C.; Svensson, L. You Can Have Your Ensemble and Run It Too: Deep Ensembles Spread Over Time. In Proceedings of the 2023 IEEE/CVF International Conference on Computer Vision Workshops (ICCVW), Paris, France, 2--6 October 2023; pp. 4022--4031. https://doi.org/10.1109/ICCVW60793.2023.00434.
+
+\bibitem{park2023acls}
+Park, H.; Noh, J.; Oh, Y.; Baek, D.; Ham, B. ACLS: Adaptive and Conditional Label Smoothing for Network Calibration. In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), Paris, France, 2--6 October 2023; pp. 3936--3945.
+
+\bibitem{liu2023class}
+Liu, B.; Rony, J.; Galdran, A.; Dolz, J.; Ben Ayed, I. Class Adaptive Network Calibration. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), Vancouver, Canada, 17--24 June 2023.
+
+\bibitem{murugesan2023}
+Murugesan, B.; Liu, B.; Galdran, A.; Ben Ayed, I.; Dolz, J. Calibrating Segmentation Networks with Margin-Based Label Smoothing. \textit{Med. Image Anal.} \textbf{2023}, \textit{87}, 102826. https://doi.org/10.1016/j.media.2023.102826.
+
+\bibitem{seth2022}
+Seth, P.; Khan, A.; Gupta, A.; Mishra, S.K.; Bhandari, A. UATTA-ENS: Uncertainty-Aware Test-Time Augmented Ensemble for PIRC Diabetic Retinopathy Detection. \textit{arXiv} \textbf{2022}, arXiv:2211.03148.
+
+\bibitem{sherkatghanad2024}
+Sherkatghanad, Z.; Abdar, M.; Bakhtyari, M.; P{\l}awiak, P.; Makarenkov, V. BayTTA: Uncertainty-Aware Medical Image Classification with Optimized Test-Time Augmentation Using Bayesian Model Averaging. \textit{Knowl.-Based Syst.} \textbf{2025}, \textit{327}, 114123. https://doi.org/10.1016/j.knosys.2025.114123.
+
+\bibitem{andeol2023}
+And\'eol, L.; Fel, T.; de Grancey, F.; Mossina, L. Conformal Prediction for Trustworthy Detection of Railway Signals. \textit{arXiv} \textbf{2023}, arXiv:2301.11136.
+
+\bibitem{timans2024}
+Timans, A.; Straehle, C.-N.; Sakmann, K.; Nalisnick, E. Adaptive Bounding Box Uncertainties via Two-Step Conformal Prediction. In Proceedings of the European Conference on Computer Vision (ECCV), Milan, Italy, 29 September--4 October 2024.
+
+\bibitem{angelopoulos2021}
+Angelopoulos, A.N.; Bates, S. A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification. \textit{arXiv} \textbf{2021}, arXiv:2107.07511.
+
+\bibitem{yoon2023}
+Yoon, J.S.; Oh, K.; Shin, Y.; Mazurowski, M.A.; Suk, H.-I. Domain Generalization for Medical Image Analysis: A Survey. \textit{arXiv} \textbf{2023}, arXiv:2310.08598.
+
+\bibitem{mascagni2024}
+Mascagni, P.; Alapatt, D.; Sestini, L.; Yu, T.; Alfieri, S.; Morales-Conde, S.; Padoy, N.; Perretta, S. Applications of Artificial Intelligence in Surgery: Clinical, Technical, and Governance Considerations. \textit{Cir. Esp.} \textbf{2024}, \textit{102}, S66--S71. https://doi.org/10.1016/j.ciresp.2024.04.006.
+
+\bibitem{kovoor2024}
+Kovoor, J.G.; Bacchi, S.; Sharma, P.; Sharma, S.; Kumawat, M.; Stretton, B.; Gupta, A.K.; Chan, W.; Abou-Hamden, A.; Maddern, G.J. Artificial Intelligence for Surgical Services in Australia and New Zealand: Opportunities, Challenges and Recommendations. \textit{Med. J. Aust.} \textbf{2024}, \textit{220}, 220--223. https://doi.org/10.5694/mja2.52225.
+
+\bibitem{gal2016}
+Gal, Y.; Ghahramani, Z. Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning. In Proceedings of the 33rd International Conference on Machine Learning (ICML), New York, NY, USA, 19--24 June 2016; pp. 1050--1059.
+
+\bibitem{lakshminarayanan2017}
+Lakshminarayanan, B.; Pritzel, A.; Blundell, C. Simple and Scalable Predictive Uncertainty Estimation Using Deep Ensembles. In Proceedings of the 31st Conference on Neural Information Processing Systems (NeurIPS), Long Beach, CA, USA, 4--9 December 2017; pp. 6405--6416.
+
+\bibitem{guo2017}
+Guo, C.; Pleiss, G.; Sun, Y.; Weinberger, K.Q. On Calibration of Modern Neural Networks. In Proceedings of the 34th International Conference on Machine Learning (ICML), Sydney, Australia, 6--11 August 2017; pp. 1321--1330.
+
+\bibitem{ovadia2019}
+Ovadia, Y.; Fertig, E.; Ren, J.; Nado, Z.; Sculley, D.; Nowozin, S.; Dillon, J.V.; Lakshminarayanan, B.; Snoek, J. Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift. In Proceedings of the 33rd Conference on Neural Information Processing Systems (NeurIPS), Vancouver, Canada, 8--14 December 2019.
+
+\bibitem{vovk2005}
+Vovk, V.; Gammerman, A.; Shafer, G. \textit{Algorithmic Learning in a Random World}; Springer: New York, NY, USA, 2005.
+
+\bibitem{holm1979}
+Holm, S. A Simple Sequentially Rejective Multiple Test Procedure. \textit{Scand. J. Stat.} \textbf{1979}, \textit{6}, 65--70.
+
+\bibitem{wilcoxon1945}
+Wilcoxon, F. Individual Comparisons by Ranking Methods. \textit{Biom. Bull.} \textbf{1945}, \textit{1}, 80--83.
+
+\bibitem{efron1993}
+Efron, B.; Tibshirani, R.J. \textit{An Introduction to the Bootstrap}; Chapman and Hall: New York, NY, USA, 1993.
+
+\bibitem{jocher2023}
+Jocher, G.; Chaurasia, A.; Qiu, J. Ultralytics YOLOv8, 2023. Available online: https://github.com/ultralytics/ultralytics (accessed on 1 December 2026).
+
+\bibitem{allan2019}
+Allan, M.; Shvets, A.; Kurmann, T.; Zhang, Z.; Duggal, R.; Su, Y.-H.; Rieke, N.; Laina, I.; Kalavakonda, N.; Bodenstedt, S.; Garcia-Peraza-Herrera, L.C.; Li, W.; Iglovikov, V.; Luo, H.; Yang, J.; Stoyanov, D.; Maier-Hein, L.; Speidel, S.; Azizian, M. 2017 Robotic Instrument Segmentation Challenge. \textit{arXiv} \textbf{2019}, arXiv:1902.06426.
+
+\end{thebibliography}
+\end{adjustwidth}
+\end{document}

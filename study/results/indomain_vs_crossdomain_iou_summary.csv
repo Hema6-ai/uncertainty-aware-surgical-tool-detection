@@ -1,0 +1,5 @@
+dataset,arch,n,mean_in_domain_iou,mean_cross_domain_iou,mean_iou_rel_drop,mean_in_domain_auroc,mean_cross_domain_auroc,mean_auroc_rel_drop
+endovis,yolov8m,160,0.7076,0.3429,0.5047,0.6764,0.5683,0.1000
+endovis,yolov8s,160,0.7075,0.3480,0.4976,0.6977,0.5891,0.0512
+opencas,yolov8m,80,0.5775,0.4136,0.2775,0.6592,0.4738,0.2575
+opencas,yolov8s,80,0.6025,0.4560,0.2367,0.6973,0.5030,0.2560

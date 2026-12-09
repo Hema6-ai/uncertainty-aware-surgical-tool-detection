@@ -1,0 +1,51 @@
+{
+  "sequences": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP4"
+  ],
+  "loso_folds": [
+    {
+      "held_out_sequence": "OP1",
+      "train_sequences": [
+        "OP2",
+        "OP3",
+        "OP4"
+      ],
+      "n_train_images": 120,
+      "n_val_images": 40
+    },
+    {
+      "held_out_sequence": "OP2",
+      "train_sequences": [
+        "OP1",
+        "OP3",
+        "OP4"
+      ],
+      "n_train_images": 120,
+      "n_val_images": 40
+    },
+    {
+      "held_out_sequence": "OP3",
+      "train_sequences": [
+        "OP1",
+        "OP2",
+        "OP4"
+      ],
+      "n_train_images": 120,
+      "n_val_images": 40
+    },
+    {
+      "held_out_sequence": "OP4",
+      "train_sequences": [
+        "OP1",
+        "OP2",
+        "OP3"
+      ],
+      "n_train_images": 120,
+      "n_val_images": 40
+    }
+  ],
+  "total_images": 160
+}

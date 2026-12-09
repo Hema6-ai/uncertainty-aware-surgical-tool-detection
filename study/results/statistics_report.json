@@ -1,0 +1,462 @@
+[
+  {
+    "comparison": "endovis yolov8m: AUROC(lam=0.05) - AUROC(lam=0.0)",
+    "n_sequences": 8,
+    "n_paired_obs": 40,
+    "mean_diff": 0.013947202760107774,
+    "bootstrap_ci95_lo": -0.023490577242457598,
+    "bootstrap_ci95_hi": 0.0492679999313583,
+    "wilcoxon_stat": 409.0,
+    "wilcoxon_p": 0.9946976143110078
+  },
+  {
+    "comparison": "endovis yolov8m: AUROC(lam=0.1) - AUROC(lam=0.0)",
+    "n_sequences": 8,
+    "n_paired_obs": 40,
+    "mean_diff": -0.022988453301897655,
+    "bootstrap_ci95_lo": -0.06911624595065054,
+    "bootstrap_ci95_hi": 0.036537742523710566,
+    "wilcoxon_stat": 366.0,
+    "wilcoxon_p": 0.5626676823321759
+  },
+  {
+    "comparison": "endovis yolov8m: AUROC(lam=0.2) - AUROC(lam=0.0)",
+    "n_sequences": 8,
+    "n_paired_obs": 40,
+    "mean_diff": 0.005558869454423031,
+    "bootstrap_ci95_lo": -0.03496465683638731,
+    "bootstrap_ci95_hi": 0.043927837407226306,
+    "wilcoxon_stat": 383.0,
+    "wilcoxon_p": 0.7245544941888511
+  },
+  {
+    "comparison": "endovis yolov8s: AUROC(lam=0.05) - AUROC(lam=0.0)",
+    "n_sequences": 8,
+    "n_paired_obs": 40,
+    "mean_diff": 0.0018225360685606901,
+    "bootstrap_ci95_lo": -0.05982978786408553,
+    "bootstrap_ci95_hi": 0.05986964296230473,
+    "wilcoxon_stat": 404.0,
+    "wilcoxon_p": 0.9417240968323313
+  },
+  {
+    "comparison": "endovis yolov8s: AUROC(lam=0.1) - AUROC(lam=0.0)",
+    "n_sequences": 8,
+    "n_paired_obs": 40,
+    "mean_diff": 0.006544598569031274,
+    "bootstrap_ci95_lo": -0.03665485627387054,
+    "bootstrap_ci95_hi": 0.06639919706173188,
+    "wilcoxon_stat": 395.0,
+    "wilcoxon_p": 0.8471556244439853
+  },
+  {
+    "comparison": "endovis yolov8s: AUROC(lam=0.2) - AUROC(lam=0.0)",
+    "n_sequences": 8,
+    "n_paired_obs": 40,
+    "mean_diff": 0.012397246094669533,
+    "bootstrap_ci95_lo": -0.049027214271821606,
+    "bootstrap_ci95_hi": 0.07864114352408082,
+    "wilcoxon_stat": 400.0,
+    "wilcoxon_p": 0.8995151304461615
+  },
+  {
+    "comparison": "opencas yolov8m: AUROC(lam=0.05) - AUROC(lam=0.0)",
+    "n_sequences": 4,
+    "n_paired_obs": 20,
+    "mean_diff": 0.027467919102721228,
+    "bootstrap_ci95_lo": -0.016800858481303395,
+    "bootstrap_ci95_hi": 0.06729275796351372,
+    "wilcoxon_stat": 75.0,
+    "wilcoxon_p": 0.2773551940917969
+  },
+  {
+    "comparison": "opencas yolov8m: AUROC(lam=0.1) - AUROC(lam=0.0)",
+    "n_sequences": 4,
+    "n_paired_obs": 20,
+    "mean_diff": 0.02894912000403869,
+    "bootstrap_ci95_lo": -0.02827404648087798,
+    "bootstrap_ci95_hi": 0.08106352766834007,
+    "wilcoxon_stat": 83.0,
+    "wilcoxon_p": 0.4304332733154297
+  },
+  {
+    "comparison": "opencas yolov8m: AUROC(lam=0.2) - AUROC(lam=0.0)",
+    "n_sequences": 4,
+    "n_paired_obs": 20,
+    "mean_diff": -0.0053196328402751345,
+    "bootstrap_ci95_lo": -0.04164343798936152,
+    "bootstrap_ci95_hi": 0.03100417230881125,
+    "wilcoxon_stat": 103.0,
+    "wilcoxon_p": 0.956329345703125
+  },
+  {
+    "comparison": "opencas yolov8s: AUROC(lam=0.05) - AUROC(lam=0.0)",
+    "n_sequences": 4,
+    "n_paired_obs": 20,
+    "mean_diff": 0.015302319188728031,
+    "bootstrap_ci95_lo": -0.007116771645328257,
+    "bootstrap_ci95_hi": 0.03772141002278432,
+    "wilcoxon_stat": 91.0,
+    "wilcoxon_p": 0.6215133666992188
+  },
+  {
+    "comparison": "opencas yolov8s: AUROC(lam=0.1) - AUROC(lam=0.0)",
+    "n_sequences": 4,
+    "n_paired_obs": 20,
+    "mean_diff": -0.008133307095362374,
+    "bootstrap_ci95_lo": -0.02760264902947277,
+    "bootstrap_ci95_hi": 0.015475801571207782,
+    "wilcoxon_stat": 99.0,
+    "wilcoxon_p": 0.8408222198486328
+  },
+  {
+    "comparison": "opencas yolov8s: AUROC(lam=0.2) - AUROC(lam=0.0)",
+    "n_sequences": 4,
+    "n_paired_obs": 20,
+    "mean_diff": -0.0018907185307986407,
+    "bootstrap_ci95_lo": -0.03592324358624195,
+    "bootstrap_ci95_hi": 0.02898335088393287,
+    "wilcoxon_stat": 98.0,
+    "wilcoxon_p": 0.8123550415039062
+  },
+  {
+    "comparison": "endovis yolov8m: AUROC(5-seed ensemble) - AUROC(mean native seed)",
+    "n_sequences": 8,
+    "n_paired_obs": 32,
+    "mean_diff": 0.05472287192659385,
+    "bootstrap_ci95_lo": 0.03332341319943458,
+    "bootstrap_ci95_hi": 0.07491304256102463,
+    "wilcoxon_stat": 33.0,
+    "wilcoxon_p": 1.4957040548324585e-06
+  },
+  {
+    "comparison": "endovis yolov8s: AUROC(5-seed ensemble) - AUROC(mean native seed)",
+    "n_sequences": 8,
+    "n_paired_obs": 32,
+    "mean_diff": 0.05381934242048199,
+    "bootstrap_ci95_lo": 0.024758079443416164,
+    "bootstrap_ci95_hi": 0.08049346386103794,
+    "wilcoxon_stat": 78.0,
+    "wilcoxon_p": 0.00025640055537223816
+  },
+  {
+    "comparison": "opencas yolov8m: AUROC(5-seed ensemble) - AUROC(mean native seed)",
+    "n_sequences": 4,
+    "n_paired_obs": 16,
+    "mean_diff": -0.03546250402981508,
+    "bootstrap_ci95_lo": -0.0965062362277915,
+    "bootstrap_ci95_hi": 0.016310147432994,
+    "wilcoxon_stat": 51.0,
+    "wilcoxon_p": 0.40374755859375
+  },
+  {
+    "comparison": "opencas yolov8s: AUROC(5-seed ensemble) - AUROC(mean native seed)",
+    "n_sequences": 4,
+    "n_paired_obs": 16,
+    "mean_diff": -0.028652766957299684,
+    "bootstrap_ci95_lo": -0.08391074782536895,
+    "bootstrap_ci95_hi": 0.026605213910769587,
+    "wilcoxon_stat": 66.0,
+    "wilcoxon_p": 0.93988037109375
+  },
+  {
+    "comparison": "endovis yolov8m: ECE(native) - ECE(temperature-scaled)  [positive = calibration improved]",
+    "n_sequences": 8,
+    "n_paired_obs": 160,
+    "mean_diff": 0.028228341121586342,
+    "bootstrap_ci95_lo": -0.026712383830056207,
+    "bootstrap_ci95_hi": 0.07261790979400612,
+    "wilcoxon_stat": 4065.0,
+    "wilcoxon_p": 5.2063127547140655e-05
+  },
+  {
+    "comparison": "endovis yolov8s: ECE(native) - ECE(temperature-scaled)  [positive = calibration improved]",
+    "n_sequences": 8,
+    "n_paired_obs": 160,
+    "mean_diff": 0.024958842239858215,
+    "bootstrap_ci95_lo": -0.01371806806845341,
+    "bootstrap_ci95_hi": 0.058695433208596715,
+    "wilcoxon_stat": 3885.0,
+    "wilcoxon_p": 1.3439521039988364e-05
+  },
+  {
+    "comparison": "opencas yolov8m: ECE(native) - ECE(temperature-scaled)  [positive = calibration improved]",
+    "n_sequences": 4,
+    "n_paired_obs": 80,
+    "mean_diff": 0.10742469324266604,
+    "bootstrap_ci95_lo": 0.07199939640972779,
+    "bootstrap_ci95_hi": 0.14284999007560426,
+    "wilcoxon_stat": 161.0,
+    "wilcoxon_p": 2.6004440722444595e-12
+  },
+  {
+    "comparison": "opencas yolov8s: ECE(native) - ECE(temperature-scaled)  [positive = calibration improved]",
+    "n_sequences": 4,
+    "n_paired_obs": 80,
+    "mean_diff": -0.025583088227461116,
+    "bootstrap_ci95_lo": -0.06234363428220646,
+    "bootstrap_ci95_hi": 0.011177457827284229,
+    "wilcoxon_stat": 970.0,
+    "wilcoxon_p": 0.0018233832226141628
+  },
+  {
+    "comparison": "endovis: AUROC(yolov8m, lam=0.0) - AUROC(yolov8s, lam=0.0)",
+    "n_sequences": 8,
+    "n_paired_obs": 40,
+    "mean_diff": -0.015216391990752582,
+    "bootstrap_ci95_lo": -0.04510208051382304,
+    "bootstrap_ci95_hi": 0.027238746350247558,
+    "wilcoxon_stat": 377.0,
+    "wilcoxon_p": 0.6655508074145473
+  },
+  {
+    "comparison": "opencas: AUROC(yolov8m, lam=0.0) - AUROC(yolov8s, lam=0.0)",
+    "n_sequences": 4,
+    "n_paired_obs": 20,
+    "mean_diff": -0.04959315462670844,
+    "bootstrap_ci95_lo": -0.08831592288926748,
+    "bootstrap_ci95_hi": -0.01387622065434565,
+    "wilcoxon_stat": 48.0,
+    "wilcoxon_p": 0.03276824951171875
+  },
+  {
+    "comparison": "endovis: AUROC(MC-Dropout mean conf) - AUROC(native single-pass)",
+    "n_sequences": 8,
+    "n_paired_obs": 40,
+    "mean_diff": -0.0178872981095517,
+    "bootstrap_ci95_lo": -0.07190707593886221,
+    "bootstrap_ci95_hi": 0.04217290799942393,
+    "wilcoxon_stat": 393.0,
+    "wilcoxon_p": 0.826382224491681
+  },
+  {
+    "comparison": "opencas: AUROC(MC-Dropout mean conf) - AUROC(native single-pass)",
+    "n_sequences": 4,
+    "n_paired_obs": 20,
+    "mean_diff": 0.002910176661406186,
+    "bootstrap_ci95_lo": -0.061848735879379,
+    "bootstrap_ci95_hi": 0.051261910663945455,
+    "wilcoxon_stat": 95.0,
+    "wilcoxon_p": 0.7285060882568359
+  },
+  {
+    "comparison": "endovis yolov8m: AUROC(in-domain) - AUROC(cross-dataset)  [positive = shift hurts]",
+    "n_sequences": 8,
+    "n_paired_obs": 160,
+    "mean_diff": 0.10810036602628079,
+    "bootstrap_ci95_lo": 0.03488482327565288,
+    "bootstrap_ci95_hi": 0.175138849634771,
+    "wilcoxon_stat": 2154.0,
+    "wilcoxon_p": 2.83857656152278e-13
+  },
+  {
+    "comparison": "endovis yolov8s: AUROC(in-domain) - AUROC(cross-dataset)  [positive = shift hurts]",
+    "n_sequences": 8,
+    "n_paired_obs": 160,
+    "mean_diff": 0.10857002136802449,
+    "bootstrap_ci95_lo": 0.045124799297081415,
+    "bootstrap_ci95_hi": 0.1683822297398364,
+    "wilcoxon_stat": 2094.0,
+    "wilcoxon_p": 1.3208324489626526e-13
+  },
+  {
+    "comparison": "opencas yolov8m: AUROC(in-domain) - AUROC(cross-dataset)  [positive = shift hurts]",
+    "n_sequences": 4,
+    "n_paired_obs": 80,
+    "mean_diff": 0.18543417407836177,
+    "bootstrap_ci95_lo": 0.13866220352421293,
+    "bootstrap_ci95_hi": 0.24582583329689042,
+    "wilcoxon_stat": 115.0,
+    "wilcoxon_p": 5.25980697833507e-13
+  },
+  {
+    "comparison": "opencas yolov8s: AUROC(in-domain) - AUROC(cross-dataset)  [positive = shift hurts]",
+    "n_sequences": 4,
+    "n_paired_obs": 80,
+    "mean_diff": 0.1943095928683353,
+    "bootstrap_ci95_lo": 0.1250528114005145,
+    "bootstrap_ci95_hi": 0.3057926808683261,
+    "wilcoxon_stat": 45.0,
+    "wilcoxon_p": 4.215965322547631e-14
+  },
+  {
+    "comparison": "endovis Blur sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+    "n_sequences": 8,
+    "n_paired_obs": 320,
+    "mean_diff": 0.015547896903415705,
+    "bootstrap_ci95_lo": -0.01117969542857875,
+    "bootstrap_ci95_hi": 0.043039394182484224,
+    "wilcoxon_stat": 22783.0,
+    "wilcoxon_p": 0.09687480203810687
+  },
+  {
+    "comparison": "endovis Illumination sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+    "n_sequences": 8,
+    "n_paired_obs": 318,
+    "mean_diff": 0.14968058571692858,
+    "bootstrap_ci95_lo": 0.07105997393365414,
+    "bootstrap_ci95_hi": 0.2401794167609251,
+    "wilcoxon_stat": 8752.0,
+    "wilcoxon_p": 4.422417264322341e-24
+  },
+  {
+    "comparison": "endovis MotionBlur sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+    "n_sequences": 8,
+    "n_paired_obs": 320,
+    "mean_diff": -0.004462966850559276,
+    "bootstrap_ci95_lo": -0.028086604714311608,
+    "bootstrap_ci95_hi": 0.01824816275943598,
+    "wilcoxon_stat": 23567.0,
+    "wilcoxon_p": 0.27438471422424326
+  },
+  {
+    "comparison": "endovis Noise sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+    "n_sequences": 8,
+    "n_paired_obs": 320,
+    "mean_diff": 0.1940094294214266,
+    "bootstrap_ci95_lo": 0.13134029722581825,
+    "bootstrap_ci95_hi": 0.2593698664628743,
+    "wilcoxon_stat": 4096.5,
+    "wilcoxon_p": 1.3065778330609552e-38
+  },
+  {
+    "comparison": "endovis Occlusion sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+    "n_sequences": 8,
+    "n_paired_obs": 293,
+    "mean_diff": 0.10364641881289348,
+    "bootstrap_ci95_lo": 0.010391036752877895,
+    "bootstrap_ci95_hi": 0.19432637436499844,
+    "wilcoxon_stat": 11396.0,
+    "wilcoxon_p": 2.8390384293877035e-12
+  },
+  {
+    "comparison": "endovis Smoke sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+    "n_sequences": 8,
+    "n_paired_obs": 319,
+    "mean_diff": 0.09170202224807479,
+    "bootstrap_ci95_lo": 0.06009879503219158,
+    "bootstrap_ci95_hi": 0.12165400638046926,
+    "wilcoxon_stat": 11645.0,
+    "wilcoxon_p": 3.887757922892656e-17
+  },
+  {
+    "comparison": "opencas Blur sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+    "n_sequences": 4,
+    "n_paired_obs": 160,
+    "mean_diff": -0.02298845668666566,
+    "bootstrap_ci95_lo": -0.04909241428126414,
+    "bootstrap_ci95_hi": 0.009124255701944375,
+    "wilcoxon_stat": 4733.0,
+    "wilcoxon_p": 0.005142876088738364
+  },
+  {
+    "comparison": "opencas Illumination sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+    "n_sequences": 4,
+    "n_paired_obs": 156,
+    "mean_diff": 0.11320255781840764,
+    "bootstrap_ci95_lo": 0.0038209672223809515,
+    "bootstrap_ci95_hi": 0.19684511503549065,
+    "wilcoxon_stat": 2389.0,
+    "wilcoxon_p": 3.925353249378678e-11
+  },
+  {
+    "comparison": "opencas MotionBlur sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+    "n_sequences": 4,
+    "n_paired_obs": 160,
+    "mean_diff": -0.013283895816887482,
+    "bootstrap_ci95_lo": -0.02580423214143614,
+    "bootstrap_ci95_hi": -0.0021617772028877076,
+    "wilcoxon_stat": 5473.0,
+    "wilcoxon_p": 0.09946994330322816
+  },
+  {
+    "comparison": "opencas Noise sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+    "n_sequences": 4,
+    "n_paired_obs": 157,
+    "mean_diff": -0.003625903595658833,
+    "bootstrap_ci95_lo": -0.06251261444149264,
+    "bootstrap_ci95_hi": 0.062228443690163115,
+    "wilcoxon_stat": 6032.0,
+    "wilcoxon_p": 0.7664220074498259
+  },
+  {
+    "comparison": "opencas Occlusion sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+    "n_sequences": 4,
+    "n_paired_obs": 159,
+    "mean_diff": 0.11631427023864088,
+    "bootstrap_ci95_lo": 0.024930944037767785,
+    "bootstrap_ci95_hi": 0.1972565328893431,
+    "wilcoxon_stat": 2238.0,
+    "wilcoxon_p": 1.3548756704084322e-12
+  },
+  {
+    "comparison": "opencas Smoke sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+    "n_sequences": 4,
+    "n_paired_obs": 157,
+    "mean_diff": -0.005706952530263464,
+    "bootstrap_ci95_lo": -0.03831909661842691,
+    "bootstrap_ci95_hi": 0.027323295969286707,
+    "wilcoxon_stat": 5763.0,
+    "wilcoxon_p": 0.44219260753879686
+  },
+  {
+    "comparison": "endovis yolov8m: AUROC(TTA mean conf) - AUROC(native single-pass)",
+    "n_sequences": 8,
+    "n_paired_obs": 160,
+    "mean_diff": 0.008249313163059078,
+    "bootstrap_ci95_lo": -0.0033612392526801466,
+    "bootstrap_ci95_hi": 0.019769863224708088,
+    "wilcoxon_stat": 4944.5,
+    "wilcoxon_p": 0.027596981371638515
+  },
+  {
+    "comparison": "endovis yolov8s: AUROC(TTA mean conf) - AUROC(native single-pass)",
+    "n_sequences": 8,
+    "n_paired_obs": 160,
+    "mean_diff": -0.004937612189840823,
+    "bootstrap_ci95_lo": -0.015777328614990874,
+    "bootstrap_ci95_hi": 0.004720417966087588,
+    "wilcoxon_stat": 5165.0,
+    "wilcoxon_p": 0.11592688963199356
+  },
+  {
+    "comparison": "opencas yolov8m: AUROC(TTA mean conf) - AUROC(native single-pass)",
+    "n_sequences": 4,
+    "n_paired_obs": 80,
+    "mean_diff": -0.0029985093818548983,
+    "bootstrap_ci95_lo": -0.01742099207326242,
+    "bootstrap_ci95_hi": 0.010489822262257162,
+    "wilcoxon_stat": 1392.0,
+    "wilcoxon_p": 0.7131760751361523
+  },
+  {
+    "comparison": "opencas yolov8s: AUROC(TTA mean conf) - AUROC(native single-pass)",
+    "n_sequences": 4,
+    "n_paired_obs": 80,
+    "mean_diff": -0.010694588556113866,
+    "bootstrap_ci95_lo": -0.050288727281138944,
+    "bootstrap_ci95_hi": 0.01572618660510438,
+    "wilcoxon_stat": 1374.5,
+    "wilcoxon_p": 0.3152324501666257
+  },
+  {
+    "comparison": "pooled (both datasets, both archs): AUROC(TTA -variance as score) - 0.5  [one-sample test vs. chance]",
+    "n_sequences": 12,
+    "n_paired_obs": 480,
+    "mean_diff": 0.042980547770370144,
+    "bootstrap_ci95_lo": 0.011047701185030154,
+    "bootstrap_ci95_hi": 0.07200379339920836,
+    "wilcoxon_stat": 37897.0,
+    "wilcoxon_p": 7.049996473919509e-11
+  },
+  {
+    "comparison": "pooled (both datasets, YOLOv8s only): AUROC(MC-Dropout -variance as score) - 0.5  [one-sample test vs. chance]",
+    "n_sequences": 12,
+    "n_paired_obs": 60,
+    "mean_diff": -0.002706746763821899,
+    "bootstrap_ci95_lo": -0.040530191890976265,
+    "bootstrap_ci95_hi": 0.031995628431704795,
+    "wilcoxon_stat": 877.0,
+    "wilcoxon_p": 0.7796762860884908
+  }
+]

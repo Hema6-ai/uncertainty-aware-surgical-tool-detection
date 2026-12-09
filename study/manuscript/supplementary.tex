@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\title{Supplementary Materials: Uncertainty Quantification for YOLO-Based Surgical Tool Detection: A Sequence-Grouped Evaluation with a Pre-Specified Analysis Protocol and Mostly Negative Results}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{S1. Ensemble-Size Curve and the Test-Set-Size Subsample Experiment}
+
+Full numeric results for the test-set-size hypothesis test described in the main text (Section~3.6, Robustness Evaluation; Section~4, Deep Ensembling subsection). All values are computed directly from the study's archived results files in the public repository; no value in this document is hand-typed.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/ensemble_size_curve.pdf}
+\caption{Ensemble-size curve (AUROC vs.\ number of seeds averaged, $M=1$--$5$) for both architectures and both datasets. EndoVis gains monotonically with ensemble size; OpenCAS does not.}
+\label{fig:ensemble_curve}
+\end{figure}
+
+\begin{table}[H]
+\caption{Ensemble-size curve (mean AUROC), EndoVis at full held-out test-set size vs.\ subsampled to exactly 40 images (OpenCAS's fixed per-fold size, 200 random draws), alongside OpenCAS's own native curve.}
+\label{tab:subsample}
+\centering
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Arch.} & \textbf{M} & \textbf{EndoVis (full)} & \textbf{EndoVis (subsampled to 40)} & \textbf{OpenCAS (native)}\\
+\midrule
+yolov8m & 1 & 0.676 & 0.674 & 0.659\\
+yolov8m & 2 & 0.701 & 0.700 & 0.638\\
+yolov8m & 3 & 0.714 & 0.713 & 0.629\\
+yolov8m & 4 & 0.725 & 0.722 & 0.624\\
+yolov8m & 5 & 0.731 & 0.729 & 0.624\\
+yolov8s & 1 & 0.698 & 0.696 & 0.697\\
+yolov8s & 2 & 0.726 & 0.725 & 0.684\\
+yolov8s & 3 & 0.737 & 0.736 & 0.673\\
+yolov8s & 4 & 0.746 & 0.746 & 0.668\\
+yolov8s & 5 & 0.752 & 0.752 & 0.669\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\section*{S2. Failure Case Index}
+
+The 12 cases below are confidently-wrong predictions selected under the fixed rule described in the main text's Failure Analysis section: confidence at or above the cell's own temperature-scaled decision threshold $\tau$, combined with IoU $<0.5$ against the merged (all-instrument) ground-truth box. Three cases are shown per dataset/architecture combination. As discussed in the main text, the ground-truth box in every case is the union of all visible instruments' extents, not a single-instrument box; apparent localization failure in several of these examples reflects this merged-box labelling convention rather than the model detecting the wrong class of object.
+
+\begin{table}[H]
+\caption{Index of the 12 failure cases shown in the figures below: confidently-wrong predictions (confidence $\geq$ the cell's temperature-scaled threshold $\tau$, IoU against the merged ground-truth box $<0.5$), three per dataset/architecture combination (one most-confident-wrong, one near-miss, one complete-miss).}
+\label{tab:failure_index}
+\centering
+\footnotesize
+\begin{tabular}{clllccc}
+\toprule
+\textbf{Fig.} & \textbf{Dataset} & \textbf{Arch.} & \textbf{Category} & \textbf{Confidence} & \textbf{IoU} & $\boldsymbol{\tau}$\\
+\midrule
+\ref{fig:case1} & endovis & yolov8s & Most confident wrong prediction & 0.928 & 0.458 & 0.716\\
+\ref{fig:case2} & endovis & yolov8s & Near miss & 0.925 & 0.486 & 0.644\\
+\ref{fig:case3} & endovis & yolov8s & Complete miss & 0.724 & 0.031 & 0.653\\
+\ref{fig:case4} & opencas & yolov8s & Most confident wrong prediction & 0.819 & 0.477 & 0.538\\
+\ref{fig:case5} & opencas & yolov8s & Near miss & 0.814 & 0.372 & 0.417\\
+\ref{fig:case6} & opencas & yolov8s & Complete miss & 0.566 & 0.000 & 0.259\\
+\ref{fig:case7} & endovis & yolov8m & Most confident wrong prediction & 0.898 & 0.492 & 0.680\\
+\ref{fig:case8} & endovis & yolov8m & Near miss & 0.872 & 0.488 & 0.680\\
+\ref{fig:case9} & endovis & yolov8m & Complete miss & 0.822 & 0.047 & 0.663\\
+\ref{fig:case10} & opencas & yolov8m & Most confident wrong prediction & 0.979 & 0.065 & 0.164\\
+\ref{fig:case11} & opencas & yolov8m & Near miss & 0.720 & 0.374 & 0.468\\
+\ref{fig:case12} & opencas & yolov8m & Complete miss & 0.818 & 0.007 & 0.164\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/supplementary/fig_01_endovis_yolov8s_most_confident_wrong.png}
+\caption{ENDOVIS, yolov8s, Most confident wrong prediction (sequence seq\_7, frame seq\_7\_frame181.png): confidence 0.928, IoU 0.458 against the merged ground-truth box ($\tau=0.716$). Green: merged ground-truth box; red: predicted box.}
+\label{fig:case1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/supplementary/fig_02_endovis_yolov8s_near_miss.png}
+\caption{ENDOVIS, yolov8s, Near miss (sequence seq\_5, frame seq\_5\_frame096.png): confidence 0.925, IoU 0.486 against the merged ground-truth box ($\tau=0.644$). Green: merged ground-truth box; red: predicted box.}
+\label{fig:case2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/supplementary/fig_03_endovis_yolov8s_complete_miss.png}
+\caption{ENDOVIS, yolov8s, Complete miss (sequence seq\_3, frame seq\_3\_frame159.png): confidence 0.724, IoU 0.031 against the merged ground-truth box ($\tau=0.653$). Green: merged ground-truth box; red: predicted box.}
+\label{fig:case3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/supplementary/fig_04_opencas_yolov8s_most_confident_wrong.png}
+\caption{OPENCAS, yolov8s, Most confident wrong prediction (sequence OP4, frame OP4\_img\_09\_raw.png): confidence 0.819, IoU 0.477 against the merged ground-truth box ($\tau=0.538$). Green: merged ground-truth box; red: predicted box.}
+\label{fig:case4}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/supplementary/fig_05_opencas_yolov8s_near_miss.png}
+\caption{OPENCAS, yolov8s, Near miss (sequence OP2, frame OP2\_img\_05\_raw.png): confidence 0.814, IoU 0.372 against the merged ground-truth box ($\tau=0.417$). Green: merged ground-truth box; red: predicted box.}
+\label{fig:case5}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/supplementary/fig_06_opencas_yolov8s_complete_miss.png}
+\caption{OPENCAS, yolov8s, Complete miss (sequence OP4, frame OP4\_img\_19\_raw.png): confidence 0.566, IoU 0.000 against the merged ground-truth box ($\tau=0.259$). Green: merged ground-truth box; red: predicted box.}
+\label{fig:case6}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/supplementary/fig_07_endovis_yolov8m_most_confident_wrong.png}
+\caption{ENDOVIS, yolov8m, Most confident wrong prediction (sequence seq\_5, frame seq\_5\_frame096.png): confidence 0.898, IoU 0.492 against the merged ground-truth box ($\tau=0.680$). Green: merged ground-truth box; red: predicted box.}
+\label{fig:case7}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/supplementary/fig_08_endovis_yolov8m_near_miss.png}
+\caption{ENDOVIS, yolov8m, Near miss (sequence seq\_5, frame seq\_5\_frame099.png): confidence 0.872, IoU 0.488 against the merged ground-truth box ($\tau=0.680$). Green: merged ground-truth box; red: predicted box.}
+\label{fig:case8}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/supplementary/fig_09_endovis_yolov8m_complete_miss.png}
+\caption{ENDOVIS, yolov8m, Complete miss (sequence seq\_7, frame seq\_7\_frame006.png): confidence 0.822, IoU 0.047 against the merged ground-truth box ($\tau=0.663$). Green: merged ground-truth box; red: predicted box.}
+\label{fig:case9}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/supplementary/fig_10_opencas_yolov8m_most_confident_wrong.png}
+\caption{OPENCAS, yolov8m, Most confident wrong prediction (sequence OP1, frame OP1\_img\_20\_raw.png): confidence 0.979, IoU 0.065 against the merged ground-truth box ($\tau=0.164$). Green: merged ground-truth box; red: predicted box.}
+\label{fig:case10}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/supplementary/fig_11_opencas_yolov8m_near_miss.png}
+\caption{OPENCAS, yolov8m, Near miss (sequence OP3, frame OP3\_img\_36\_raw.png): confidence 0.720, IoU 0.374 against the merged ground-truth box ($\tau=0.468$). Green: merged ground-truth box; red: predicted box.}
+\label{fig:case11}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/supplementary/fig_12_opencas_yolov8m_complete_miss.png}
+\caption{OPENCAS, yolov8m, Complete miss (sequence OP1, frame OP1\_img\_39\_raw.png): confidence 0.818, IoU 0.007 against the merged ground-truth box ($\tau=0.164$). Green: merged ground-truth box; red: predicted box.}
+\label{fig:case12}
+\end{figure}
+
+
+\clearpage
+
+\section*{S3. Full-Frame and Mean-Ground-Truth-Box Baselines}
+
+\begin{sloppypar}
+A constant box covering the entire image frame, with no model and no learning, already achieves IoU~$\geq$~0.5 against the merged ground-truth box on 62.6\% of EndoVis images and 23.8\% of OpenCAS images (Table~\ref{tab:fullframe}). This is a direct consequence of the merged (all-instrument) ground-truth box convention discussed throughout the main text: on EndoVis, 95.6\% of frames contain more than one distinct instrument (vs.\ 25.6\% on OpenCAS; Section~S4), so the merged box frequently spans most of the frame, and a trivial full-frame box is already a lenient, near-majority-correct baseline under this study's own IoU~$\geq$~0.5 criterion. This does not by itself show that the trained models' \emph{predictions} are degenerate full-frame boxes -- that question is answered directly using real predicted box coordinates in Section~S4 -- but it does mean that a non-trivial fraction of any model's apparent detection accuracy on EndoVis is attributable to the leniency of the task definition itself, not necessarily to the model distinguishing individual instruments from background.
+\end{sloppypar}
+
+\begin{table}[H]
+\caption{Full-frame and mean-ground-truth-box baselines against the merged ground-truth box (no model, no learning): a constant box covering the entire frame, and the dataset's own mean ground-truth box, scored by the same IoU~$\geq$~0.5 criterion used for model predictions throughout this study.}
+\label{tab:fullframe}
+\centering
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Dataset} & \textbf{N} & \textbf{Full-frame hit rate} & \textbf{Mean-GT-box hit rate} & \textbf{Mean-GT-box (norm.\ w$\times$h)}\\
+\midrule
+opencas & 160 & 0.237 & 0.037 & 0.540$\times$0.574\\
+endovis & 593 & 0.626 & 0.702 & 0.940$\times$0.620\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\section*{S4. Per-Instrument Sensitivity Analysis}
+
+Every prediction in the primary study grid was re-scored by its own best-matching individual instrument (from per-image instance masks), instead of this study's merged (all-instrument) ground-truth box, by re-running inference on the archived checkpoints (read-only re-inference; no model was retrained). Table~\ref{tab:sens_primary} compares primary error-detection AUROC under both box definitions.
+
+\begin{table}[H]
+\caption{Primary error-detection AUROC at $\lambda=0$: merged ground-truth box (as used throughout the main text) vs.\ any-instrument ground-truth box (this sensitivity analysis), mean $\pm$ std across held-out sequences and 5 seeds.}
+\label{tab:sens_primary}
+\centering\footnotesize
+\begin{tabular}{llcc}
+\toprule
+\textbf{Dataset} & \textbf{Arch.} & \textbf{Merged-box AUROC} & \textbf{Any-instrument AUROC}\\
+\midrule
+endovis & yolov8m & 0.677$\pm$0.147 & 0.593$\pm$0.159\\
+endovis & yolov8s & 0.692$\pm$0.124 & 0.548$\pm$0.173\\
+opencas & yolov8m & 0.646$\pm$0.121 & 0.742$\pm$0.117\\
+opencas & yolov8s & 0.696$\pm$0.109 & 0.769$\pm$0.118\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Merged-box vs.\ any-instrument correctness agreement, pooled over every native prediction in the study ($N=$30120).}
+\label{tab:sens_agreement}
+\centering\footnotesize
+\begin{tabular}{lc}
+\toprule
+\textbf{Category} & \textbf{N (\% of total)}\\
+\midrule
+Both definitions agree: correct & 6171 (20.5\%)\\
+Both definitions agree: wrong & 5063 (16.8\%)\\
+Merged-correct, any-instrument-wrong & 18103 (60.1\%)\\
+Any-instrument-correct, merged-wrong & 783 (2.6\%)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Agreement rate between the two box definitions: 37.3\%.
+ Cross-dataset AUROC drop under the any-instrument definition: mean 0.0800, 95\% CI [0.0326, 0.1228] (cf.\ merged-box: mean 0.1328, 95\% CI [0.0795, 0.1875]).
+
+\textbf{Label smoothing (re-check).} Re-running all 12 label-smoothing-vs-baseline comparisons under the any-instrument definition and applying the same Holm-Bonferroni correction used throughout the main text, 0 of 12 survive correction, replicating the main text's merged-box null result.
+
+\begin{table}[H]
+\caption{Ensembling gain ($M{=}1\to M{=}5$ mean AUROC change) at $\lambda=0$, merged-box vs.\ any-instrument definition. This is a smaller subsample (4--8 held-out-sequence groups) than the pooled-across-all-$\lambda$ figure behind the main text's headline ensembling claim, so merged-box values here differ somewhat from the main text's pooled numbers purely from this scope difference.}
+\label{tab:sens_ensembling}
+\centering\footnotesize
+\begin{tabular}{llccc}
+\toprule
+\textbf{Dataset} & \textbf{Arch.} & \textbf{n groups} & \textbf{Merged-box gain} & \textbf{Any-instrument gain}\\
+\midrule
+endovis & yolov8m & 8 & +0.045 & -0.002\\
+endovis & yolov8s & 8 & +0.090 & +0.013\\
+opencas & yolov8m & 4 & -0.136 & -0.114\\
+opencas & yolov8s & 4 & +0.007 & +0.056\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Predicted-box area at $\lambda=0$: fraction of real predictions covering more than 80\% of the frame, and AUROC when using predicted area itself as a correctness score against the merged-box label (0.5 = chance).}
+\label{tab:sens_area}
+\centering\footnotesize
+\begin{tabular}{llcc}
+\toprule
+\textbf{Dataset} & \textbf{Arch.} & \textbf{\% area $>$ 0.8} & \textbf{Area-as-score AUROC}\\
+\midrule
+endovis & yolov8m & 44.9\% & 0.416\\
+endovis & yolov8s & 43.8\% & 0.404\\
+opencas & yolov8m & 1.8\% & 0.598\\
+opencas & yolov8s & 5.1\% & 0.514\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Full 46-comparison concordance (merged-box vs.\ any-instrument).} The entire pre-specified 46-comparison family (Section~2 of the main text) was recomputed under the any-instrument definition with the identical cluster-bootstrap-by-held-out-sequence, 10{,}000-resample, Holm-Bonferroni protocol used for the merged-box headline results. Table~\ref{tab:sens_full_concordance} gives all 46 rows; the subset appearing in the main text's Table~4 (the 14 comparisons that survive correction under the merged box) is reproduced here with the full family's verdict.
+
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{5.0cm}p{2.9cm}p{2.9cm}p{3.2cm}}
+\caption{Full 46-comparison concordance table. $\Delta$ = cluster-bootstrap mean difference; merged-box $p$ is Holm-Bonferroni-adjusted across the 46-comparison family, any-instrument $p$ is the raw Wilcoxon $p$ from the same family recomputed under any-instrument scoring (Holm-significance at $\alpha=0.05$ is reflected in the verdict column).}\label{tab:sens_full_concordance}\\
+\toprule
+\textbf{Finding} & \textbf{Merged-box $\Delta$ ($p$)} & \textbf{Any-instrument $\Delta$ ($p$)} & \textbf{Verdict}\\
+\midrule
+\endhead
+endovis yolov8m: AUROC(lam=0.05) - AUROC(lam=0.0) & +0.0139 (1.0e+00) & -0.0158 (6.2e-01) & null under both (no finding either way)\\
+endovis yolov8m: AUROC(lam=0.1) - AUROC(lam=0.0) & -0.0230 (1.0e+00) & +0.0160 (4.5e-01) & null under both (no finding either way)\\
+endovis yolov8m: AUROC(lam=0.2) - AUROC(lam=0.0) & +0.0056 (1.0e+00) & -0.0138 (9.3e-01) & null under both (no finding either way)\\
+endovis yolov8s: AUROC(lam=0.05) - AUROC(lam=0.0) & +0.0018 (1.0e+00) & +0.0083 (8.7e-01) & null under both (no finding either way)\\
+endovis yolov8s: AUROC(lam=0.1) - AUROC(lam=0.0) & +0.0065 (1.0e+00) & +0.0253 (5.4e-01) & null under both (no finding either way)\\
+endovis yolov8s: AUROC(lam=0.2) - AUROC(lam=0.0) & +0.0124 (1.0e+00) & +0.0794 (2.5e-02) & null under both (no finding either way)\\
+opencas yolov8m: AUROC(lam=0.05) - AUROC(lam=0.0) & +0.0275 (1.0e+00) & +0.0161 (6.7e-01) & null under both (no finding either way)\\
+opencas yolov8m: AUROC(lam=0.1) - AUROC(lam=0.0) & +0.0289 (1.0e+00) & +0.0258 (5.5e-01) & null under both (no finding either way)\\
+opencas yolov8m: AUROC(lam=0.2) - AUROC(lam=0.0) & -0.0053 (1.0e+00) & +0.0006 (4.3e-01) & null under both (no finding either way)\\
+opencas yolov8s: AUROC(lam=0.05) - AUROC(lam=0.0) & +0.0153 (1.0e+00) & -0.0112 (7.8e-01) & null under both (no finding either way)\\
+opencas yolov8s: AUROC(lam=0.1) - AUROC(lam=0.0) & -0.0081 (1.0e+00) & -0.0566 (1.7e-02) & null under both (no finding either way)\\
+opencas yolov8s: AUROC(lam=0.2) - AUROC(lam=0.0) & -0.0019 (1.0e+00) & -0.0384 (1.8e-01) & null under both (no finding either way)\\
+endovis yolov8m: AUROC(5-seed ensemble) - AUROC(mean native seed) & +0.0547 (5.1e-05) & -0.0013 (7.9e-01) & does not hold under any-instrument\\
+endovis yolov8s: AUROC(5-seed ensemble) - AUROC(mean native seed) & +0.0538 (7.9e-03) & +0.0102 (3.7e-01) & does not hold under any-instrument\\
+opencas yolov8m: AUROC(5-seed ensemble) - AUROC(mean native seed) & -0.0355 (1.0e+00) & -0.0703 (5.1e-02) & null under both (no finding either way)\\
+opencas yolov8s: AUROC(5-seed ensemble) - AUROC(mean native seed) & -0.0287 (1.0e+00) & -0.0144 (1.0e+00) & null under both (no finding either way)\\
+endovis yolov8m: ECE(native) - ECE(temperature-scaled)  (positive = calibration improved) & +0.0282 (1.7e-03) & +0.1278 (7.1e-28) & changes (emerges only under any-instrument)\\
+endovis yolov8s: ECE(native) - ECE(temperature-scaled)  (positive = calibration improved) & +0.0250 (4.4e-04) & +0.1055 (6.2e-26) & changes (emerges only under any-instrument)\\
+opencas yolov8m: ECE(native) - ECE(temperature-scaled)  (positive = calibration improved) & +0.1074 (9.9e-11) & +0.0979 (7.2e-12) & holds\\
+opencas yolov8s: ECE(native) - ECE(temperature-scaled)  (positive = calibration improved) & -0.0256 (5.5e-02) & -0.0117 (4.5e-02) & null under both (no finding either way)\\
+endovis: AUROC(yolov8m, lam=0.0) - AUROC(yolov8s, lam=0.0) & -0.0152 (1.0e+00) & +0.0475 (2.0e-01) & null under both (no finding either way)\\
+opencas: AUROC(yolov8m, lam=0.0) - AUROC(yolov8s, lam=0.0) & -0.0496 (8.8e-01) & -0.0274 (5.0e-01) & null under both (no finding either way)\\
+endovis: AUROC(MC-Dropout mean conf) - AUROC(native single-pass) & -0.0179 (1.0e+00) & +0.0426 (2.8e-01) & null under both (no finding either way)\\
+opencas: AUROC(MC-Dropout mean conf) - AUROC(native single-pass) & +0.0029 (1.0e+00) & -0.0224 (4.3e-01) & null under both (no finding either way)\\
+endovis yolov8m: AUROC(in-domain) - AUROC(cross-dataset)  (positive = shift hurts) & +0.1081 (1.2e-11) & +0.0839 (1.5e-07) & holds\\
+endovis yolov8s: AUROC(in-domain) - AUROC(cross-dataset)  (positive = shift hurts) & +0.1086 (5.5e-12) & +0.0457 (1.9e-03) & does not hold under any-instrument\\
+opencas yolov8m: AUROC(in-domain) - AUROC(cross-dataset)  (positive = shift hurts) & +0.1854 (2.1e-11) & +0.1080 (3.9e-11) & holds\\
+opencas yolov8s: AUROC(in-domain) - AUROC(cross-dataset)  (positive = shift hurts) & +0.1943 (1.8e-12) & +0.1105 (8.9e-11) & holds\\
+endovis Blur sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  (positive = perturbation hurts) & +0.0155 (1.0e+00) & +0.0361 (1.5e-03) & changes (emerges only under any-instrument)\\
+endovis Illumination sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  (positive = perturbation hurts) & +0.1497 (2.0e-22) & +0.0895 (3.6e-06) & holds\\
+endovis MotionBlur sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  (positive = perturbation hurts) & -0.0045 (1.0e+00) & -0.0266 (1.3e-03) & changes (emerges only under any-instrument)\\
+endovis Noise sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  (positive = perturbation hurts) & +0.1940 (6.0e-37) & +0.1737 (2.3e-19) & holds\\
+endovis Occlusion sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  (positive = perturbation hurts) & +0.1036 (1.1e-10) & +0.0418 (7.3e-02) & does not hold under any-instrument\\
+endovis Smoke sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  (positive = perturbation hurts) & +0.0917 (1.7e-15) & +0.0936 (2.6e-06) & holds\\
+opencas Blur sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  (positive = perturbation hurts) & -0.0230 (1.5e-01) & +0.0387 (2.6e-04) & changes (emerges only under any-instrument)\\
+opencas Illumination sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  (positive = perturbation hurts) & +0.1132 (1.4e-09) & +0.1723 (3.0e-13) & holds\\
+opencas MotionBlur sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  (positive = perturbation hurts) & -0.0133 (1.0e+00) & -0.0025 (7.9e-01) & null under both (no finding either way)\\
+opencas Noise sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  (positive = perturbation hurts) & -0.0036 (1.0e+00) & +0.0241 (1.6e-01) & null under both (no finding either way)\\
+opencas Occlusion sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  (positive = perturbation hurts) & +0.1163 (5.3e-11) & +0.1589 (9.7e-18) & holds\\
+opencas Smoke sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  (positive = perturbation hurts) & -0.0057 (1.0e+00) & +0.0392 (1.3e-03) & changes (emerges only under any-instrument)\\
+endovis yolov8m: AUROC(TTA mean conf) - AUROC(native single-pass) & +0.0082 (7.7e-01) & -0.0069 (2.9e-01) & null under both (no finding either way)\\
+endovis yolov8s: AUROC(TTA mean conf) - AUROC(native single-pass) & -0.0049 (1.0e+00) & +0.0002 (9.8e-01) & null under both (no finding either way)\\
+opencas yolov8m: AUROC(TTA mean conf) - AUROC(native single-pass) & -0.0030 (1.0e+00) & -0.0084 (1.2e-01) & null under both (no finding either way)\\
+opencas yolov8s: AUROC(TTA mean conf) - AUROC(native single-pass) & -0.0107 (1.0e+00) & -0.0256 (1.1e-03) & changes (emerges only under any-instrument)\\
+pooled (both datasets, both archs): AUROC(TTA -variance as score) - 0.5 & +0.0430 (2.5e-09) & +0.0341 (4.4e-07) & holds\\
+pooled (both datasets, YOLOv8s only): AUROC(MC-Dropout -variance as score) - 0.5 & -0.0027 (1.0e+00) & +0.0114 (7.1e-01) & null under both (no finding either way)\\
+\bottomrule
+\end{longtable}
+
+\textbf{Conclusion.} Of the 14 findings that survive Holm-Bonferroni correction under the merged-box definition, 10 hold under the any-instrument definition and 4 do not: both deep-ensembling comparisons (EndoVis/YOLOv8m, EndoVis/YOLOv8s), the EndoVis/YOLOv8s cross-dataset-shift cell, and the EndoVis Occlusion perturbation effect. Cross-dataset shift (3 of 4 cells), five of six significant severity-3 perturbation effects, the OpenCAS/YOLOv8m temperature-scaling calibration gain, and the TTA-variance-above-chance result all hold under both definitions. None of the 12 label-smoothing comparisons, the architecture comparison, or the MC-Dropout-variance-vs-chance comparison survive correction under either definition, so those null results replicate exactly. Because deep ensembling's EndoVis benefit does not hold under any-instrument re-scoring, the main text does not count it among this study's robust findings. Separately (Table~\ref{tab:sens_area}), a substantial fraction of EndoVis's own real predictions (not just the merged ground truth) are themselves near-full-frame in size, confirming Section~S3's full-frame-baseline concern is not purely hypothetical on EndoVis, though predicted area alone does not mechanically predict merged-box correctness (AUROC below chance on EndoVis). See the main text's Results and Discussion for the full interpretation.
+
+\end{document}

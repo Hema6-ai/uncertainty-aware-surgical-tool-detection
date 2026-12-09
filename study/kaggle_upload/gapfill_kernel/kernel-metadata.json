@@ -1,0 +1,17 @@
+{
+  "id": "sweety611/gapfill-sensitivity-analysis",
+  "title": "gapfill-sensitivity-analysis",
+  "code_file": "run_gapfill_sensitivity_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "sweety611/study-checkpoints-sensitivity",
+    "sweety611/study-data-bundle-sensitivity",
+    "sweety611/study-gapfill-extra"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

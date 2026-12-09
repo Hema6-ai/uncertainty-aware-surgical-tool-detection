@@ -1,0 +1,15 @@
+\begin{table}[H]
+\caption{Experimental grid completed for this study.}
+\label{tab:grid}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\begin{tabularx}{\textwidth}{Xc}
+\toprule
+\textbf{Arm} & \textbf{Runs}\\
+\midrule
+Native grid, YOLOv8s (2 datasets $\times$ held-out sequences $\times$ 5 seeds $\times$ 4 $\lambda$) & 240\\
+Native grid, YOLOv8m (identical protocol) & 240\\
+MC-Dropout (1 method variant $\times$ held-out sequences $\times$ 5 seeds) & 60\\
+Cross-dataset shift, perturbations, TTA-variance (evaluation only) & 480\\
+\bottomrule
+\end{tabularx}
+\end{table}

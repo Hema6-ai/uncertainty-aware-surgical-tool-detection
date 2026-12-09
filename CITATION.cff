@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: >-
+  This manuscript is currently under review and not yet published. If you use this code or
+  study, please cite this repository directly; citation details will be updated once the
+  paper is published.
+title: >-
+  Uncertainty Quantification for YOLO-Based Surgical Tool Detection: A Sequence-Grouped
+  Evaluation with a Pre-Specified Analysis Protocol and Mostly Negative Results
+authors:
+  - family-names: Hema
+    given-names: P.
+    affiliation: Indian Institute of Information Technology Sri City
+  - family-names: J
+    given-names: Sakthi Swarrup
+    affiliation: Indian Institute of Information Technology Sri City
+repository-code: https://github.com/Hema6-ai/uncertainty-aware-surgical-tool-detection
+license: MIT

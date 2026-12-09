@@ -1,0 +1,24 @@
+\begin{table}[H]
+\caption{Worst-case (severity 3 of 3) perturbation robustness: AUROC(original) $-$ AUROC(perturbed), both architectures pooled. Positive = perturbation hurts.}
+\label{tab:perturbation}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\begin{tabularx}{\textwidth}{CCCCC}
+\toprule
+\textbf{Dataset} & \textbf{Perturbation} & \textbf{Mean $\boldsymbol{\Delta}$ AUROC} & \textbf{95\% CI} & \textbf{Wilcoxon $p$}\\
+\midrule
+endovis & Blur & 0.016 & [-0.011, 0.043] & 0.097\\
+endovis & Illumination & 0.150\textsuperscript{**} & [0.071, 0.240] & 4.4e-24\\
+endovis & MotionBlur & -0.004 & [-0.028, 0.018] & 0.27\\
+endovis & Noise & 0.194\textsuperscript{**} & [0.131, 0.259] & 1.3e-38\\
+endovis & Occlusion & 0.104\textsuperscript{**} & [0.010, 0.194] & 2.8e-12\\
+endovis & Smoke & 0.092\textsuperscript{**} & [0.060, 0.122] & 3.9e-17\\
+opencas & Blur & -0.023\textsuperscript{*} & [-0.049, 0.009] & 0.0051\\
+opencas & Illumination & 0.113\textsuperscript{**} & [0.004, 0.197] & 3.9e-11\\
+opencas & MotionBlur & -0.013 & [-0.026, -0.002] & 0.099\\
+opencas & Noise & -0.004 & [-0.063, 0.062] & 0.77\\
+opencas & Occlusion & 0.116\textsuperscript{**} & [0.025, 0.197] & 1.4e-12\\
+opencas & Smoke & -0.006 & [-0.038, 0.027] & 0.44\\
+\bottomrule
+\end{tabularx}
+\\[2pt]\footnotesize\textsuperscript{**}survives Holm-Bonferroni correction across all study comparisons.
+\end{table}
