@@ -5,16 +5,17 @@ guessed; each item is either a value only an author can supply, or a verificatio
 needs human judgement or access this session doesn't have. For full context/rationale behind
 each item, see `NEEDS-HUMAN.md` in this directory.
 
-1. **Corresponding author email.** Fill in `\corres{...}` near `main.tex` line 29
-   (`[NEEDS-HUMAN: corresponding author email]`).
-2. **CRediT contributions statement.** Fill in `\authorcontributions{...}` with the actual
-   taxonomy roles assigned to each author.
-3. **Funding statement.** Confirm or replace the placeholder "This research received no
-   external funding" in `\funding{...}`.
-4. **Conflicts of interest.** Confirm "The authors declare no conflicts of interest" is
-   accurate, or state the actual conflicts, in `\conflictsofinterest{...}`.
-5. **Repository URL and Zenodo DOI.** Insert the final public repository URL and a Zenodo (or
-   equivalent) DOI snapshot into `\dataavailability{...}`.
+1. ~~**Corresponding author email.**~~ Done — `\corres{phema7696@gmail.com}`; P. Hema marked
+   corresponding author, both authors' ORCID iDs attached.
+2. ~~**CRediT contributions statement.**~~ Done — see `\authorcontributions{...}`.
+3. ~~**Funding statement.**~~ Done — confirmed "This research received no external funding."
+4. ~~**Conflicts of interest.**~~ Done — confirmed "The authors declare no conflicts of
+   interest."
+5. ~~**Repository URL and Zenodo DOI.**~~ Partially done — `\dataavailability{...}` now points
+   to the GitHub repository's `v1.0` release (tag pushed). **No Zenodo DOI was created**; if
+   the journal requires a Zenodo (or equivalent) archival DOI specifically, as opposed to a
+   GitHub release, that still needs to be minted by an author with a Zenodo account linked to
+   the repository.
 6. **Final pdfLaTeX compile.** This session has no genuine pdfTeX installation (only
    `tectonic`); `MDPI.pdf`/`supplementary.pdf` in this repository were built from a sandboxed
    copy with the `pdftex` class option temporarily stripped and the MDPI `.eps` logo swapped
