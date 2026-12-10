@@ -20,15 +20,16 @@ Conclusions, Abstract, and Supplementary Materials Section S4 (full 46-row table
    0009-0000-6870-8548; `Sakthi Swarrup J`, 0000-0002-7085-295X), with P. Hema marked as
    corresponding author (`*`). Source: an earlier manuscript draft (`MRCAS.pdf`) that carried
    this author/contact metadata; please double-check it is still current before submission.
-2. **Author Contributions / CRediT statement** (`\authorcontributions{...}`). Needs the
-   actual CRediT taxonomy roles assigned to each author.
-3. **Funding statement**. Currently drafted as "This research received no external funding,"
-   which is only a placeholder assumption — confirm or replace with the real funding source.
-4. **Data Availability Statement**: insert the final public repository URL and a Zenodo (or
-   equivalent) DOI snapshot before submission. The statement currently references
-   `study/` by relative path only, which is not resolvable by a reader of the published PDF.
-5. **Conflicts of Interest statement**: confirm "The authors declare no conflicts of interest"
-   is accurate, or state the actual conflicts.
+2. **Author Contributions / CRediT statement** (`\authorcontributions{...}`). Still open — needs
+   the actual CRediT taxonomy roles assigned to each author.
+3. ~~**Funding statement**~~ — resolved. Confirmed by the authors as "This research received no
+   external funding."
+4. ~~**Data Availability Statement**~~ — resolved. Now points to
+   `https://github.com/Hema6-ai/uncertainty-aware-surgical-tool-detection` (release v1.0); the
+   GitHub tag/release `v1.0` was created against commit `77c35b7` and pushed so the citation
+   resolves. No Zenodo DOI was requested or created.
+5. ~~**Conflicts of Interest statement**~~ — resolved. Confirmed by the authors as "The authors
+   declare no conflicts of interest."
 
 Both bibliography entries flagged in the previous version of this file
 (`sherkatghanad2024`, `murugesan2023`) have since been resolved by direct publisher-page
