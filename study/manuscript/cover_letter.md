@@ -1,4 +1,6 @@
-[NEEDS-HUMAN: on institutional letterhead or plain text as required by the submission portal; insert date and corresponding author email — see NEEDS-HUMAN.md item 1]
+[NEEDS-HUMAN: on institutional letterhead or plain text as required by the submission portal; insert submission date]
+
+Corresponding author: P. Hema, phema7696@gmail.com
 
 Dear Editor,
 
@@ -76,7 +78,5 @@ Thank you for considering our submission.
 
 Sincerely,
 
-P. Hema, Sakthi Swarrup J
+P. Hema (corresponding author, phema7696@gmail.com), Sakthi Swarrup J
 Indian Institute of Information Technology Sri City, Sri City, Andhra Pradesh, India
-
-[NEEDS-HUMAN: confirm corresponding author and contact details before submission.]

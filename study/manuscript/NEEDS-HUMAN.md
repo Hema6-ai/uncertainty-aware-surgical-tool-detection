@@ -20,8 +20,10 @@ Conclusions, Abstract, and Supplementary Materials Section S4 (full 46-row table
    0009-0000-6870-8548; `Sakthi Swarrup J`, 0000-0002-7085-295X), with P. Hema marked as
    corresponding author (`*`). Source: an earlier manuscript draft (`MRCAS.pdf`) that carried
    this author/contact metadata; please double-check it is still current before submission.
-2. **Author Contributions / CRediT statement** (`\authorcontributions{...}`). Still open — needs
-   the actual CRediT taxonomy roles assigned to each author.
+2. ~~**Author Contributions / CRediT statement**~~ — resolved. P.H.: conceptualization,
+   methodology, software, validation, formal analysis, investigation, data curation,
+   writing---original draft. S.S.J.: conceptualization, methodology, validation, formal analysis,
+   writing---review and editing, supervision, project administration.
 3. ~~**Funding statement**~~ — resolved. Confirmed by the authors as "This research received no
    external funding."
 4. ~~**Data Availability Statement**~~ — resolved. Now points to
@@ -191,7 +193,7 @@ to another journal and desk-rejected without peer review; the authors' own subse
 prompted by that rejection, found the evaluation-threshold error) and reports the corrected
 study's actual mostly-negative results, including the cross-dataset-shift direction finding
 and a pointer to the new full-frame-baseline / per-instrument sensitivity work in
-Supplementary Sections S3-S4. It still contains two `[NEEDS-HUMAN: ...]` markers
-(letterhead/date/corresponding-author-email formatting at the top; final confirmation of
-corresponding author and contact details at the bottom) — these should be removed only once an
-author actually supplies those values, not before.
+Supplementary Sections S3-S4. Corresponding author and contact details are now filled in
+(P. Hema, `phema7696@gmail.com`). One `[NEEDS-HUMAN: ...]` marker remains at the top: the
+actual submission date, which depends on when the manuscript is actually submitted and so
+cannot be filled in in advance.
