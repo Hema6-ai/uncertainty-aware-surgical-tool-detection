@@ -10,8 +10,12 @@ authors:
   - family-names: Hema
     given-names: P.
     affiliation: Indian Institute of Information Technology Sri City
+    email: phema7696@gmail.com
+    orcid: https://orcid.org/0009-0000-6870-8548
   - family-names: J
     given-names: Sakthi Swarrup
     affiliation: Indian Institute of Information Technology Sri City
+    email: sakthiswarrup.j@iiits.in
+    orcid: https://orcid.org/0000-0002-7085-295X
 repository-code: https://github.com/Hema6-ai/uncertainty-aware-surgical-tool-detection
 license: MIT

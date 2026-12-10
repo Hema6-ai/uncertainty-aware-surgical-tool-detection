@@ -15,9 +15,11 @@ Conclusions, Abstract, and Supplementary Materials Section S4 (full 46-row table
 
 ## 1. Inline markers in `main.tex` (must be resolved before submission)
 
-1. **Corresponding author email** (`\corres{...}`, near line 29). The author block
-   (`P. Hema`, `Sakthi Swarrup J`*) and affiliation (IIIT Sri City) are filled in; the
-   corresponding-author email was not supplied in this session, so it was not guessed.
+1. ~~**Corresponding author email**~~ — resolved. `\corres{...}` (near line 29) is now filled in
+   as `phema7696@gmail.com`, and both authors' ORCID iDs are attached (`P. Hema`,
+   0009-0000-6870-8548; `Sakthi Swarrup J`, 0000-0002-7085-295X), with P. Hema marked as
+   corresponding author (`*`). Source: an earlier manuscript draft (`MRCAS.pdf`) that carried
+   this author/contact metadata; please double-check it is still current before submission.
 2. **Author Contributions / CRediT statement** (`\authorcontributions{...}`). Needs the
    actual CRediT taxonomy roles assigned to each author.
 3. **Funding statement**. Currently drafted as "This research received no external funding,"
