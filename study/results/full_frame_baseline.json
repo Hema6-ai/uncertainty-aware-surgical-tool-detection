@@ -1,0 +1,36 @@
+{
+  "opencas": {
+    "n_images": 160,
+    "mean_gt_box_normalized_xcycwh": [
+      0.5533252062499999,
+      0.5408659062500002,
+      0.5400292812499998,
+      0.5735547062499999
+    ],
+    "full_frame_box_vs_gt": {
+      "mean_iou": 0.319302014970064,
+      "frac_iou_ge_0.5": 0.2375
+    },
+    "mean_gt_box_vs_gt": {
+      "mean_iou": 0.2708492571752138,
+      "frac_iou_ge_0.5": 0.0375
+    }
+  },
+  "endovis": {
+    "n_images": 593,
+    "mean_gt_box_normalized_xcycwh": [
+      0.49867415851602015,
+      0.5273108195615516,
+      0.9399668600337264,
+      0.6199277875210795
+    ],
+    "full_frame_box_vs_gt": {
+      "mean_iou": 0.587693802009185,
+      "frac_iou_ge_0.5": 0.6256323777403036
+    },
+    "mean_gt_box_vs_gt": {
+      "mean_iou": 0.5630999079519758,
+      "frac_iou_ge_0.5": 0.7015177065767285
+    }
+  }
+}

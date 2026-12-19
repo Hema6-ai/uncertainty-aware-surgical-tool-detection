@@ -1,0 +1,128 @@
+{
+  "sequences": [
+    "seq_1",
+    "seq_2",
+    "seq_3",
+    "seq_4",
+    "seq_5",
+    "seq_6",
+    "seq_7",
+    "seq_8"
+  ],
+  "loso_folds": [
+    {
+      "held_out_sequence": "seq_1",
+      "train_sequences": [
+        "seq_2",
+        "seq_3",
+        "seq_4",
+        "seq_5",
+        "seq_6",
+        "seq_7",
+        "seq_8"
+      ],
+      "n_train_images": 518,
+      "n_val_images": 75
+    },
+    {
+      "held_out_sequence": "seq_2",
+      "train_sequences": [
+        "seq_1",
+        "seq_3",
+        "seq_4",
+        "seq_5",
+        "seq_6",
+        "seq_7",
+        "seq_8"
+      ],
+      "n_train_images": 518,
+      "n_val_images": 75
+    },
+    {
+      "held_out_sequence": "seq_3",
+      "train_sequences": [
+        "seq_1",
+        "seq_2",
+        "seq_4",
+        "seq_5",
+        "seq_6",
+        "seq_7",
+        "seq_8"
+      ],
+      "n_train_images": 518,
+      "n_val_images": 75
+    },
+    {
+      "held_out_sequence": "seq_4",
+      "train_sequences": [
+        "seq_1",
+        "seq_2",
+        "seq_3",
+        "seq_5",
+        "seq_6",
+        "seq_7",
+        "seq_8"
+      ],
+      "n_train_images": 518,
+      "n_val_images": 75
+    },
+    {
+      "held_out_sequence": "seq_5",
+      "train_sequences": [
+        "seq_1",
+        "seq_2",
+        "seq_3",
+        "seq_4",
+        "seq_6",
+        "seq_7",
+        "seq_8"
+      ],
+      "n_train_images": 519,
+      "n_val_images": 74
+    },
+    {
+      "held_out_sequence": "seq_6",
+      "train_sequences": [
+        "seq_1",
+        "seq_2",
+        "seq_3",
+        "seq_4",
+        "seq_5",
+        "seq_7",
+        "seq_8"
+      ],
+      "n_train_images": 518,
+      "n_val_images": 75
+    },
+    {
+      "held_out_sequence": "seq_7",
+      "train_sequences": [
+        "seq_1",
+        "seq_2",
+        "seq_3",
+        "seq_4",
+        "seq_5",
+        "seq_6",
+        "seq_8"
+      ],
+      "n_train_images": 524,
+      "n_val_images": 69
+    },
+    {
+      "held_out_sequence": "seq_8",
+      "train_sequences": [
+        "seq_1",
+        "seq_2",
+        "seq_3",
+        "seq_4",
+        "seq_5",
+        "seq_6",
+        "seq_7"
+      ],
+      "n_train_images": 518,
+      "n_val_images": 75
+    }
+  ],
+  "total_images": 593,
+  "subsampling": "deterministic stride=3 per sequence, applied to the already-empty-mask-filtered full build (1778 frames/8 seqs)"
+}

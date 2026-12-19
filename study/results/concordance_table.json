@@ -1,0 +1,465 @@
+{
+  "n_comparisons": 46,
+  "rows": [
+    {
+      "finding": "endovis yolov8m: AUROC(lam=0.05) - AUROC(lam=0.0)",
+      "merged_mean_diff": 0.013947202760107774,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": -0.015813716603700685,
+      "any_instrument_p_raw": 0.6246803064132109,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "endovis yolov8m: AUROC(lam=0.1) - AUROC(lam=0.0)",
+      "merged_mean_diff": -0.022988453301897655,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.0160446881490256,
+      "any_instrument_p_raw": 0.4464752087369561,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "endovis yolov8m: AUROC(lam=0.2) - AUROC(lam=0.0)",
+      "merged_mean_diff": 0.005558869454423031,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": -0.01378286951610504,
+      "any_instrument_p_raw": 0.9319914075895213,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "endovis yolov8s: AUROC(lam=0.05) - AUROC(lam=0.0)",
+      "merged_mean_diff": 0.0018225360685606901,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.008282892632560674,
+      "any_instrument_p_raw": 0.8697589171642903,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "endovis yolov8s: AUROC(lam=0.1) - AUROC(lam=0.0)",
+      "merged_mean_diff": 0.006544598569031274,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.025256139207169313,
+      "any_instrument_p_raw": 0.5393326855264604,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "endovis yolov8s: AUROC(lam=0.2) - AUROC(lam=0.0)",
+      "merged_mean_diff": 0.012397246094669533,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.07942060223418186,
+      "any_instrument_p_raw": 0.02534491643018555,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "opencas yolov8m: AUROC(lam=0.05) - AUROC(lam=0.0)",
+      "merged_mean_diff": 0.027467919102721228,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.01613056394019216,
+      "any_instrument_p_raw": 0.6742229461669922,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "opencas yolov8m: AUROC(lam=0.1) - AUROC(lam=0.0)",
+      "merged_mean_diff": 0.02894912000403869,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.02577424062290337,
+      "any_instrument_p_raw": 0.5458755493164062,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "opencas yolov8m: AUROC(lam=0.2) - AUROC(lam=0.0)",
+      "merged_mean_diff": -0.0053196328402751345,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.0006070000527817254,
+      "any_instrument_p_raw": 0.4304332733154297,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "opencas yolov8s: AUROC(lam=0.05) - AUROC(lam=0.0)",
+      "merged_mean_diff": 0.015302319188728031,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": -0.011232710990059125,
+      "any_instrument_p_raw": 0.7781771795228314,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "opencas yolov8s: AUROC(lam=0.1) - AUROC(lam=0.0)",
+      "merged_mean_diff": -0.008133307095362374,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": -0.056558503747829524,
+      "any_instrument_p_raw": 0.017181396484375,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "opencas yolov8s: AUROC(lam=0.2) - AUROC(lam=0.0)",
+      "merged_mean_diff": -0.0018907185307986407,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": -0.03840409090576162,
+      "any_instrument_p_raw": 0.17685317993164062,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "endovis yolov8m: AUROC(5-seed ensemble) - AUROC(mean native seed)",
+      "merged_mean_diff": 0.05472287192659385,
+      "merged_p_holm": 5.085393786430359e-05,
+      "merged_survives": true,
+      "any_instrument_mean_diff": -0.0012833849764409392,
+      "any_instrument_p_raw": 0.7942198486998677,
+      "any_instrument_survives": false,
+      "verdict": "does not hold under any-instrument"
+    },
+    {
+      "finding": "endovis yolov8s: AUROC(5-seed ensemble) - AUROC(mean native seed)",
+      "merged_mean_diff": 0.05381934242048199,
+      "merged_p_holm": 0.007948417216539383,
+      "merged_survives": true,
+      "any_instrument_mean_diff": 0.010158735235877417,
+      "any_instrument_p_raw": 0.3694013226777315,
+      "any_instrument_survives": false,
+      "verdict": "does not hold under any-instrument"
+    },
+    {
+      "finding": "opencas yolov8m: AUROC(5-seed ensemble) - AUROC(mean native seed)",
+      "merged_mean_diff": -0.03546250402981508,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": -0.0702583907298637,
+      "any_instrument_p_raw": 0.0506591796875,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "opencas yolov8s: AUROC(5-seed ensemble) - AUROC(mean native seed)",
+      "merged_mean_diff": -0.028652766957299684,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": -0.014379272702339171,
+      "any_instrument_p_raw": 1.0,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "endovis yolov8m: ECE(native) - ECE(temperature-scaled)  [positive = calibration improved]",
+      "merged_mean_diff": 0.028228341121586342,
+      "merged_p_holm": 0.001666020081508501,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.1278250255974386,
+      "any_instrument_p_raw": 7.0807111584929455e-28,
+      "any_instrument_survives": true,
+      "verdict": "changes (emerges only under any-instrument)"
+    },
+    {
+      "finding": "endovis yolov8s: ECE(native) - ECE(temperature-scaled)  [positive = calibration improved]",
+      "merged_mean_diff": 0.024958842239858215,
+      "merged_p_holm": 0.000443504194319616,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.10547888617194971,
+      "any_instrument_p_raw": 6.153996428021795e-26,
+      "any_instrument_survives": true,
+      "verdict": "changes (emerges only under any-instrument)"
+    },
+    {
+      "finding": "opencas yolov8m: ECE(native) - ECE(temperature-scaled)  [positive = calibration improved]",
+      "merged_mean_diff": 0.10742469324266604,
+      "merged_p_holm": 9.881687474528947e-11,
+      "merged_survives": true,
+      "any_instrument_mean_diff": 0.09792451495955308,
+      "any_instrument_p_raw": 7.186614243071757e-12,
+      "any_instrument_survives": true,
+      "verdict": "holds"
+    },
+    {
+      "finding": "opencas yolov8s: ECE(native) - ECE(temperature-scaled)  [positive = calibration improved]",
+      "merged_mean_diff": -0.025583088227461116,
+      "merged_p_holm": 0.05470149667842489,
+      "merged_survives": false,
+      "any_instrument_mean_diff": -0.011677404299537028,
+      "any_instrument_p_raw": 0.04549467513098869,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "endovis: AUROC(yolov8m, lam=0.0) - AUROC(yolov8s, lam=0.0)",
+      "merged_mean_diff": -0.015216391990752582,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.04751343530605994,
+      "any_instrument_p_raw": 0.2022527121589519,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "opencas: AUROC(yolov8m, lam=0.0) - AUROC(yolov8s, lam=0.0)",
+      "merged_mean_diff": -0.04959315462670844,
+      "merged_p_holm": 0.8847427368164062,
+      "merged_survives": false,
+      "any_instrument_mean_diff": -0.02742603600849508,
+      "any_instrument_p_raw": 0.49800872802734375,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "endovis: AUROC(MC-Dropout mean conf) - AUROC(native single-pass)",
+      "merged_mean_diff": -0.0178872981095517,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.04255510574553642,
+      "any_instrument_p_raw": 0.2809822081180755,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "opencas: AUROC(MC-Dropout mean conf) - AUROC(native single-pass)",
+      "merged_mean_diff": 0.002910176661406186,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": -0.02243928882390377,
+      "any_instrument_p_raw": 0.4304332733154297,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "endovis yolov8m: AUROC(in-domain) - AUROC(cross-dataset)  [positive = shift hurts]",
+      "merged_mean_diff": 0.10810036602628079,
+      "merged_p_holm": 1.1638163902243399e-11,
+      "merged_survives": true,
+      "any_instrument_mean_diff": 0.0839374287888045,
+      "any_instrument_p_raw": 1.51558337591285e-07,
+      "any_instrument_survives": true,
+      "verdict": "holds"
+    },
+    {
+      "finding": "endovis yolov8s: AUROC(in-domain) - AUROC(cross-dataset)  [positive = shift hurts]",
+      "merged_mean_diff": 0.10857002136802449,
+      "merged_p_holm": 5.547496285643141e-12,
+      "merged_survives": true,
+      "any_instrument_mean_diff": 0.045669628224730176,
+      "any_instrument_p_raw": 0.001869482278121155,
+      "any_instrument_survives": false,
+      "verdict": "does not hold under any-instrument"
+    },
+    {
+      "finding": "opencas yolov8m: AUROC(in-domain) - AUROC(cross-dataset)  [positive = shift hurts]",
+      "merged_mean_diff": 0.18543417407836177,
+      "merged_p_holm": 2.103922791334028e-11,
+      "merged_survives": true,
+      "any_instrument_mean_diff": 0.10797329760712635,
+      "any_instrument_p_raw": 3.8618388540105854e-11,
+      "any_instrument_survives": true,
+      "verdict": "holds"
+    },
+    {
+      "finding": "opencas yolov8s: AUROC(in-domain) - AUROC(cross-dataset)  [positive = shift hurts]",
+      "merged_mean_diff": 0.1943095928683353,
+      "merged_p_holm": 1.8128650886954815e-12,
+      "merged_survives": true,
+      "any_instrument_mean_diff": 0.1104620365681361,
+      "any_instrument_p_raw": 8.897913452286626e-11,
+      "any_instrument_survives": true,
+      "verdict": "holds"
+    },
+    {
+      "finding": "endovis Blur sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+      "merged_mean_diff": 0.015547896903415705,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.03614738126360244,
+      "any_instrument_p_raw": 0.00151888105334836,
+      "any_instrument_survives": true,
+      "verdict": "changes (emerges only under any-instrument)"
+    },
+    {
+      "finding": "endovis Illumination sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+      "merged_mean_diff": 0.14968058571692858,
+      "merged_p_holm": 1.9900877689450534e-22,
+      "merged_survives": true,
+      "any_instrument_mean_diff": 0.08953416120294533,
+      "any_instrument_p_raw": 3.644259767493915e-06,
+      "any_instrument_survives": true,
+      "verdict": "holds"
+    },
+    {
+      "finding": "endovis MotionBlur sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+      "merged_mean_diff": -0.004462966850559276,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": -0.026624933100314722,
+      "any_instrument_p_raw": 0.0013075119057240536,
+      "any_instrument_survives": true,
+      "verdict": "changes (emerges only under any-instrument)"
+    },
+    {
+      "finding": "endovis Noise sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+      "merged_mean_diff": 0.1940094294214266,
+      "merged_p_holm": 6.010258032080394e-37,
+      "merged_survives": true,
+      "any_instrument_mean_diff": 0.17365862276139088,
+      "any_instrument_p_raw": 2.2843899175792556e-19,
+      "any_instrument_survives": true,
+      "verdict": "holds"
+    },
+    {
+      "finding": "endovis Occlusion sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+      "merged_mean_diff": 0.10364641881289348,
+      "merged_p_holm": 1.0504442188734503e-10,
+      "merged_survives": true,
+      "any_instrument_mean_diff": 0.041812508652870804,
+      "any_instrument_p_raw": 0.07257357310719763,
+      "any_instrument_survives": false,
+      "verdict": "does not hold under any-instrument"
+    },
+    {
+      "finding": "endovis Smoke sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+      "merged_mean_diff": 0.09170202224807479,
+      "merged_p_holm": 1.7106134860727686e-15,
+      "merged_survives": true,
+      "any_instrument_mean_diff": 0.09358190192899533,
+      "any_instrument_p_raw": 2.608004238348385e-06,
+      "any_instrument_survives": true,
+      "verdict": "holds"
+    },
+    {
+      "finding": "opencas Blur sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+      "merged_mean_diff": -0.02298845668666566,
+      "merged_p_holm": 0.14914340657341255,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.038749195803328966,
+      "any_instrument_p_raw": 0.00025615019559877266,
+      "any_instrument_survives": true,
+      "verdict": "changes (emerges only under any-instrument)"
+    },
+    {
+      "finding": "opencas Illumination sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+      "merged_mean_diff": 0.11320255781840764,
+      "merged_p_holm": 1.4131271697763242e-09,
+      "merged_survives": true,
+      "any_instrument_mean_diff": 0.17225903141676271,
+      "any_instrument_p_raw": 3.01355155469112e-13,
+      "any_instrument_survives": true,
+      "verdict": "holds"
+    },
+    {
+      "finding": "opencas MotionBlur sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+      "merged_mean_diff": -0.013283895816887482,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": -0.0025042067429023795,
+      "any_instrument_p_raw": 0.7858280191711279,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "opencas Noise sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+      "merged_mean_diff": -0.003625903595658833,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.024071340684895137,
+      "any_instrument_p_raw": 0.15635545276559515,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "opencas Occlusion sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+      "merged_mean_diff": 0.11631427023864088,
+      "merged_p_holm": 5.2840151145928856e-11,
+      "merged_survives": true,
+      "any_instrument_mean_diff": 0.15889839971253247,
+      "any_instrument_p_raw": 9.666748336549971e-18,
+      "any_instrument_survives": true,
+      "verdict": "holds"
+    },
+    {
+      "finding": "opencas Smoke sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
+      "merged_mean_diff": -0.005706952530263464,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.039238021229590324,
+      "any_instrument_p_raw": 0.001302809740070036,
+      "any_instrument_survives": true,
+      "verdict": "changes (emerges only under any-instrument)"
+    },
+    {
+      "finding": "endovis yolov8m: AUROC(TTA mean conf) - AUROC(native single-pass)",
+      "merged_mean_diff": 0.008249313163059078,
+      "merged_p_holm": 0.7727154784058784,
+      "merged_survives": false,
+      "any_instrument_mean_diff": -0.006894932332155366,
+      "any_instrument_p_raw": 0.28891254095808816,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "endovis yolov8s: AUROC(TTA mean conf) - AUROC(native single-pass)",
+      "merged_mean_diff": -0.004937612189840823,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.00016287145201525236,
+      "any_instrument_p_raw": 0.9832001328316798,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "opencas yolov8m: AUROC(TTA mean conf) - AUROC(native single-pass)",
+      "merged_mean_diff": -0.0029985093818548983,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": -0.008440097277832006,
+      "any_instrument_p_raw": 0.12439357463206835,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    },
+    {
+      "finding": "opencas yolov8s: AUROC(TTA mean conf) - AUROC(native single-pass)",
+      "merged_mean_diff": -0.010694588556113866,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": -0.02558411017564201,
+      "any_instrument_p_raw": 0.0011082126006770156,
+      "any_instrument_survives": true,
+      "verdict": "changes (emerges only under any-instrument)"
+    },
+    {
+      "finding": "pooled (both datasets, both archs): AUROC(TTA -variance as score) - 0.5",
+      "merged_mean_diff": 0.042980547770370144,
+      "merged_p_holm": 2.467498765871828e-09,
+      "merged_survives": true,
+      "any_instrument_mean_diff": 0.0341375111660406,
+      "any_instrument_p_raw": 4.378089351765647e-07,
+      "any_instrument_survives": true,
+      "verdict": "holds"
+    },
+    {
+      "finding": "pooled (both datasets, YOLOv8s only): AUROC(MC-Dropout -variance as score) - 0.5",
+      "merged_mean_diff": -0.002706746763821899,
+      "merged_p_holm": 1.0,
+      "merged_survives": false,
+      "any_instrument_mean_diff": 0.011441789703329036,
+      "any_instrument_p_raw": 0.7058772041396677,
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
+    }
+  ]
+}

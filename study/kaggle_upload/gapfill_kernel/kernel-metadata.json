@@ -1,0 +1,17 @@
+{
+  "id": "anon-author/gapfill-sensitivity-analysis",
+  "title": "gapfill-sensitivity-analysis",
+  "code_file": "run_gapfill_sensitivity_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "anon-author/study-checkpoints-sensitivity",
+    "anon-author/study-data-bundle-sensitivity",
+    "anon-author/study-gapfill-extra"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

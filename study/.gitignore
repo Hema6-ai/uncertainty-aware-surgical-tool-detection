@@ -1,0 +1,6 @@
+data/images/
+data/*.png
+*.pt
+__pycache__/
+*.pyc
+_scratch/

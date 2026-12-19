@@ -1,0 +1,5 @@
+dataset,arch,n_cells,merged_auroc_mean,merged_auroc_std,any_instrument_auroc_mean,any_instrument_auroc_std
+endovis,yolov8m,40,0.6773,0.1470,0.5929,0.1586
+endovis,yolov8s,40,0.6925,0.1239,0.5481,0.1734
+opencas,yolov8m,20,0.6464,0.1206,0.7417,0.1173
+opencas,yolov8s,20,0.6960,0.1094,0.7691,0.1176
