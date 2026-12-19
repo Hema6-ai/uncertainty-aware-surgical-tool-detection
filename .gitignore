@@ -29,8 +29,4 @@ yolo_dataset_full/
 temporary/
 temp/
 _scratch/
-
-# Never commit these if present
-conversations/
-agent_logs/
 *.ipynb_checkpoints

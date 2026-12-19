@@ -137,11 +137,23 @@ this repository due to size). In brief:
 |---|---|---|
 | Dataset splits | `study/src/build_dataset*.py` | Local copy of OpenCAS/EndoVis |
 | Training grid (480 native + 60 MC-Dropout runs) | `study/src/train_eval_run.py` | GPU |
-| Core statistics (46-comparison family, merged box) | `study/src/run_statistics.py`, `run_corrected_statistics.py` | Trained checkpoints |
 | Uncertainty-method analysis | `study/src/run_uncertainty_analysis.py`, `run_mcdropout_analysis.py` | Trained checkpoints |
 | Cross-dataset shift, perturbations, TTA | `study/src/gapfill_eval.py`, `study/kaggle_upload/run_instrument_sensitivity_kaggle.py` | Trained checkpoints |
-| Any-instrument sensitivity + full recertification | `study/src/run_sensitivity_local_cpu.py`, `run_full_recertification.py`, `build_concordance_table.py` | Trained checkpoints |
-| Results report | `study/src/generate_results_report.py` | All of the above |
+| Any-instrument sensitivity (raw re-scoring) | `study/src/run_sensitivity_local_cpu.py`, `run_full_recertification.py` | Trained checkpoints |
+| Core statistics (46-comparison family) | `study/src/run_statistics.py`, `run_corrected_statistics.py` | Nothing beyond this repository — reads only `study/results/*.json` already included here |
+| Any-instrument concordance table | `study/src/build_concordance_table.py` | Nothing beyond this repository — reads only `study/results/*.json` already included here |
+| Results report | `study/src/generate_results_report.py` | Nothing beyond this repository — reads only `study/results/*.json`/`*.csv` already included here |
+
+**Verified independently runnable from a fresh checkout, no GPU/dataset/checkpoints needed:**
+`run_statistics.py`, `run_corrected_statistics.py`, `build_concordance_table.py`, and
+`generate_results_report.py` were each re-run against only the files already committed in
+`study/results/` and reproduced their respective output files byte-for-byte. These four
+scripts are the ones that turn the per-run metrics into the statistical claims reported in
+the paper, so the core statistical analysis can be independently checked without any of the
+external resources listed above. Separately, `study/src/test_mc_dropout.py` is a self-contained
+sanity check of the MC-Dropout hook against a pretrained `yolov8n.pt` and a synthetic image —
+it needs network access to fetch the pretrained weights on first run, but no OpenCAS/EndoVis
+data.
 
 ## Expected outputs
 

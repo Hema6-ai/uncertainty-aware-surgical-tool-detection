@@ -46,7 +46,24 @@ study/
   `PREREG.md` for the original sources and an open licence-provenance question on the
   EndoVis mirrors used.
 
-## Reproducing the analysis
+## Quick verification (no GPU, no dataset, no checkpoints required)
+
+`src/run_statistics.py`, `src/run_corrected_statistics.py`, `src/build_concordance_table.py`,
+and `src/generate_results_report.py` read only files already committed under `results/` and
+were each verified, in this publication pass, to reproduce their committed output files
+byte-for-byte when re-run from a fresh checkout. This is the fastest way to independently
+check the statistical claims in `RESULTS.md` without any external resources:
+
+```bash
+pip install -r ../requirements.txt
+python src/run_statistics.py
+python src/run_corrected_statistics.py
+python src/build_concordance_table.py
+python src/generate_results_report.py
+git diff results/ RESULTS.md   # should be empty
+```
+
+## Reproducing the analysis end-to-end
 
 1. `pip install -r ../requirements.txt` (repository root).
 2. Obtain OpenCAS/EndoVis 2017 data per `PREREG.md` and point `src/build_dataset.py` /

@@ -49,12 +49,6 @@ def find_comparisons(report, prefix):
 
 
 def main():
-    native_s = count_result_files("result_opencas_*lam*yolov8s.json") + \
-               count_result_files("result_endovis_*lam*yolov8s.json")
-    native_m = count_result_files("result_opencas_*lam*yolov8m.json") + \
-               count_result_files("result_endovis_*lam*yolov8m.json")
-    mcd = count_result_files("result_mcdropout_*.json")
-
     report = json.load(open(os.path.join(RESULTS_DIR, "statistics_report.json")))
 
     unc = json.load(open(os.path.join(RESULTS_DIR, "uncertainty_analysis.json")))
@@ -63,6 +57,15 @@ def main():
     for arch in sorted({r["arch"] for r in per_run}):
         n_innerval_by_arch[arch] = sum(1 for r in per_run if r["arch"] == arch and r["temp_T"] is not None)
         n_innerval_by_arch[arch + "_total"] = sum(1 for r in per_run if r["arch"] == arch)
+
+    # Grid completion counts are derived from uncertainty_analysis.json / mcdropout_analysis.json
+    # (included in this repository) rather than by globbing the raw per-checkpoint result
+    # directories, which are excluded from this repository (see study/README.md).
+    native_s = n_innerval_by_arch.get("yolov8s_total", 0)
+    native_m = n_innerval_by_arch.get("yolov8m_total", 0)
+    mcd_path = os.path.join(RESULTS_DIR, "mcdropout_analysis.json")
+    mcd = len(json.load(open(mcd_path))["per_run"]) if os.path.exists(mcd_path) else \
+          count_result_files("result_mcdropout_*.json")
 
     conformal_covs = {}
     for arch in sorted({r["arch"] for r in per_run}):
