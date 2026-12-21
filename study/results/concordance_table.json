@@ -288,8 +288,8 @@
       "merged_survives": false,
       "any_instrument_mean_diff": 0.03614738126360244,
       "any_instrument_p_raw": 0.00151888105334836,
-      "any_instrument_survives": true,
-      "verdict": "changes (emerges only under any-instrument)"
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
     },
     {
       "finding": "endovis Illumination sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
@@ -298,8 +298,8 @@
       "merged_survives": true,
       "any_instrument_mean_diff": 0.08953416120294533,
       "any_instrument_p_raw": 3.644259767493915e-06,
-      "any_instrument_survives": true,
-      "verdict": "holds"
+      "any_instrument_survives": false,
+      "verdict": "does not hold under any-instrument"
     },
     {
       "finding": "endovis MotionBlur sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
@@ -308,8 +308,8 @@
       "merged_survives": false,
       "any_instrument_mean_diff": -0.026624933100314722,
       "any_instrument_p_raw": 0.0013075119057240536,
-      "any_instrument_survives": true,
-      "verdict": "changes (emerges only under any-instrument)"
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
     },
     {
       "finding": "endovis Noise sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]",
@@ -398,8 +398,8 @@
       "merged_survives": false,
       "any_instrument_mean_diff": 0.039238021229590324,
       "any_instrument_p_raw": 0.001302809740070036,
-      "any_instrument_survives": true,
-      "verdict": "changes (emerges only under any-instrument)"
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
     },
     {
       "finding": "endovis yolov8m: AUROC(TTA mean conf) - AUROC(native single-pass)",
@@ -438,8 +438,8 @@
       "merged_survives": false,
       "any_instrument_mean_diff": -0.02558411017564201,
       "any_instrument_p_raw": 0.0011082126006770156,
-      "any_instrument_survives": true,
-      "verdict": "changes (emerges only under any-instrument)"
+      "any_instrument_survives": false,
+      "verdict": "null under both (no finding either way)"
     },
     {
       "finding": "pooled (both datasets, both archs): AUROC(TTA -variance as score) - 0.5",
@@ -448,8 +448,8 @@
       "merged_survives": true,
       "any_instrument_mean_diff": 0.0341375111660406,
       "any_instrument_p_raw": 4.378089351765647e-07,
-      "any_instrument_survives": true,
-      "verdict": "holds"
+      "any_instrument_survives": false,
+      "verdict": "does not hold under any-instrument"
     },
     {
       "finding": "pooled (both datasets, YOLOv8s only): AUROC(MC-Dropout -variance as score) - 0.5",

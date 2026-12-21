@@ -17,12 +17,12 @@ laparoscopic surgical instrument detection — with mostly negative results, rep
 > prediction alone scores IoU ≥ 0.5 on 62.6% of EndoVis frames and 23.75% of OpenCAS frames,
 > so we re-scored all 30,120 predictions against individual-instrument boxes. Under this
 > any-instrument definition, EndoVis/YOLOv8s error detection falls to near chance (mean AUROC
-> 0.548), and 4 of the 14 merged-box findings, including ensembling's EndoVis benefit, do not
-> hold. Cross-dataset shift, most perturbations, a temperature-scaling calibration gain, and a
-> Monte Carlo Dropout/test-time-augmentation variance contrast hold under both definitions;
-> label smoothing and architecture choice stay null. Most uncertainty-quantification
-> techniques tested do not improve error detection at this scale; we report this as a
-> cautionary evaluation.
+> 0.548), and 6 of the 14 merged-box findings, including ensembling's EndoVis benefit and a
+> Monte Carlo Dropout/test-time-augmentation variance contrast, do not hold. Cross-dataset
+> shift, most perturbations, and a temperature-scaling calibration gain hold under both
+> definitions; label smoothing and architecture choice stay null. Most
+> uncertainty-quantification techniques tested do not improve error detection at this scale;
+> we report this as a cautionary evaluation.
 
 ## Research problem
 

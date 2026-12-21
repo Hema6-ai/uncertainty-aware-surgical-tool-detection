@@ -426,14 +426,18 @@ def main():
                 lines.append(f"| {r['finding']} | {r['merged_mean_diff']:+.4f} "
                              f"({r['merged_p_holm']:.1e}) | {r['any_instrument_mean_diff']:+.4f} "
                              f"({r['any_instrument_p_raw']:.1e}) | {r['verdict']} |")
-        lines.append(f"\nThe findings that do **not** hold under any-instrument re-scoring are "
-                     f"both deep-ensembling comparisons, the EndoVis/YOLOv8s cross-dataset-shift "
-                     f"cell, and the EndoVis Occlusion perturbation effect -- deep ensembling is "
-                     f"therefore **not** counted among this study's robust findings in the "
-                     f"manuscript, since it does not hold under both error-definition choices. "
-                     f"Full 46-row table (including the 32 comparisons that are null under both "
-                     f"definitions) is in `concordance_table.json` and Supplementary Materials "
-                     f"Section S4 of the manuscript.\n")
+        not_holding = [r["finding"] for r in conc["rows"]
+                       if r["merged_survives"] and r["verdict"] == "does not hold under any-instrument"]
+        n_null_both = sum(1 for r in conc["rows"] if r["verdict"].startswith("null"))
+        lines.append(f"\nThe {n_weakens} findings that do **not** hold under any-instrument "
+                     f"re-scoring: {'; '.join(not_holding)}. Deep ensembling is therefore "
+                     f"**not** counted among this study's robust findings in the manuscript, "
+                     f"since it does not hold under both error-definition choices. Full 46-row "
+                     f"table (of which {n_null_both} are null under both definitions, the rest "
+                     f"split between the {n_holds + n_weakens} merged-box survivors above and "
+                     f"comparisons that emerge as significant only under any-instrument scoring) "
+                     f"is in `concordance_table.json` and Supplementary Materials Section S4 of "
+                     f"the manuscript.\n")
     else:
         lines.append("[Pending: requires `concordance_table.json`.]\n")
 

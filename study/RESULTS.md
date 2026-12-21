@@ -181,7 +181,7 @@ Monotonically increasing with M on EndoVis (both architectures), monotonically d
 
 Both datasets' ground truth merges every visible instrument into a single box; a constant full-frame prediction alone already scores IoU$\geq$0.5 on 62.6% of EndoVis frames and 23.75% of OpenCAS frames (`full_frame_baseline.json`), so every AUROC/ECE number above is computed against this demonstrably lenient convention. As a sensitivity analysis (not an alternative training target -- every model above was trained to regress the merged box), all 30,120 predictions were re-scored against the best-matching individual-instrument box instead, and the entire 46-comparison family was recomputed under this alternative definition with the identical cluster-bootstrap/Holm-Bonferroni protocol (`run_full_recertification.py` -> `full_recertification_any_instrument.json`; merged against the headline results by `build_concordance_table.py` -> `concordance_table.json`).
 
-Of the 14 findings that survive Holm-Bonferroni correction under the merged box (section 0 above), **10 hold** under any-instrument re-scoring and **4 do not**:
+Of the 14 findings that survive Holm-Bonferroni correction under the merged box (section 0 above), **8 hold** under any-instrument re-scoring and **6 do not**:
 
 | Finding | Merged-box Δ (p) | Any-instrument Δ (p) | Verdict |
 |---|---|---|---|
@@ -192,15 +192,15 @@ Of the 14 findings that survive Holm-Bonferroni correction under the merged box 
 | endovis yolov8s: AUROC(in-domain) - AUROC(cross-dataset)  [positive = shift hurts] | +0.1086 (5.5e-12) | +0.0457 (1.9e-03) | does not hold under any-instrument |
 | opencas yolov8m: AUROC(in-domain) - AUROC(cross-dataset)  [positive = shift hurts] | +0.1854 (2.1e-11) | +0.1080 (3.9e-11) | holds |
 | opencas yolov8s: AUROC(in-domain) - AUROC(cross-dataset)  [positive = shift hurts] | +0.1943 (1.8e-12) | +0.1105 (8.9e-11) | holds |
-| endovis Illumination sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts] | +0.1497 (2.0e-22) | +0.0895 (3.6e-06) | holds |
+| endovis Illumination sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts] | +0.1497 (2.0e-22) | +0.0895 (3.6e-06) | does not hold under any-instrument |
 | endovis Noise sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts] | +0.1940 (6.0e-37) | +0.1737 (2.3e-19) | holds |
 | endovis Occlusion sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts] | +0.1036 (1.1e-10) | +0.0418 (7.3e-02) | does not hold under any-instrument |
 | endovis Smoke sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts] | +0.0917 (1.7e-15) | +0.0936 (2.6e-06) | holds |
 | opencas Illumination sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts] | +0.1132 (1.4e-09) | +0.1723 (3.0e-13) | holds |
 | opencas Occlusion sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts] | +0.1163 (5.3e-11) | +0.1589 (9.7e-18) | holds |
-| pooled (both datasets, both archs): AUROC(TTA -variance as score) - 0.5 | +0.0430 (2.5e-09) | +0.0341 (4.4e-07) | holds |
+| pooled (both datasets, both archs): AUROC(TTA -variance as score) - 0.5 | +0.0430 (2.5e-09) | +0.0341 (4.4e-07) | does not hold under any-instrument |
 
-The findings that do **not** hold under any-instrument re-scoring are both deep-ensembling comparisons, the EndoVis/YOLOv8s cross-dataset-shift cell, and the EndoVis Occlusion perturbation effect -- deep ensembling is therefore **not** counted among this study's robust findings in the manuscript, since it does not hold under both error-definition choices. Full 46-row table (including the 32 comparisons that are null under both definitions) is in `concordance_table.json` and Supplementary Materials Section S4 of the manuscript.
+The 6 findings that do **not** hold under any-instrument re-scoring: endovis yolov8m: AUROC(5-seed ensemble) - AUROC(mean native seed); endovis yolov8s: AUROC(5-seed ensemble) - AUROC(mean native seed); endovis yolov8s: AUROC(in-domain) - AUROC(cross-dataset)  [positive = shift hurts]; endovis Illumination sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]; endovis Occlusion sev3 (both archs pooled): AUROC(original) - AUROC(perturbed)  [positive = perturbation hurts]; pooled (both datasets, both archs): AUROC(TTA -variance as score) - 0.5. Deep ensembling is therefore **not** counted among this study's robust findings in the manuscript, since it does not hold under both error-definition choices. Full 46-row table (of which 29 are null under both definitions, the rest split between the 14 merged-box survivors above and comparisons that emerge as significant only under any-instrument scoring) is in `concordance_table.json` and Supplementary Materials Section S4 of the manuscript.
 
 ## Commitment
 

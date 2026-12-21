@@ -1,9 +1,9 @@
 """Builds the merged-box vs any-instrument concordance table for the full 46-comparison
-family, per the "Final pass" item 1. Reads study/results/corrected_statistics_report.json
-(merged-box, headline) and study/results/full_recertification_any_instrument.json
-(any-instrument, this session). Writes study/results/concordance_table.json (full 46 rows)
-and prints the main-text subset (only the 14 comparisons that survive Holm-Bonferroni under
-merged-box scoring -- i.e. the findings actually claimed in the paper).
+family. Reads study/results/corrected_statistics_report.json (merged-box, headline) and
+study/results/full_recertification_any_instrument.json (any-instrument). Writes
+study/results/concordance_table.json (full 46 rows) and prints the main-text subset (only
+the 14 comparisons that survive the full pre-specified rule under merged-box scoring --
+i.e. the findings actually claimed in the paper).
 """
 import json
 import os
@@ -45,7 +45,13 @@ def main():
         m = merged_by_key[key]
         a = any_by_key[key]
         m_survives = bool(m.get("SURVIVES_CORRECTION"))
-        a_survives = a.get("sig") == "**"
+        # Apply the same pre-specified rule used for the merged-box side (PREREG.md:
+        # bootstrap 95% CI excludes 0 AND Holm-corrected p<0.05) -- `sig=="**"` alone only
+        # reflects the Holm step-down flag and can be True even when the bootstrap CI still
+        # crosses 0, which would otherwise silently loosen the any-instrument criterion
+        # relative to the merged-box one.
+        a_ci_excludes_zero = not (a["bootstrap_ci95_lo"] <= 0 <= a["bootstrap_ci95_hi"])
+        a_survives = (a.get("sig") == "**") and a_ci_excludes_zero
         m_sign = "+" if m["mean_diff"] >= 0 else "-"
         a_sign = "+" if a["mean_diff"] >= 0 else "-"
         rows.append({
