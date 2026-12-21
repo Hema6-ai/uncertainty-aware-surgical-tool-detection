@@ -142,18 +142,27 @@ this repository due to size). In brief:
 | Any-instrument sensitivity (raw re-scoring) | `study/src/run_sensitivity_local_cpu.py`, `run_full_recertification.py` | Trained checkpoints |
 | Core statistics (46-comparison family) | `study/src/run_statistics.py`, `run_corrected_statistics.py` | Nothing beyond this repository — reads only `study/results/*.json` already included here |
 | Any-instrument concordance table | `study/src/build_concordance_table.py` | Nothing beyond this repository — reads only `study/results/*.json` already included here |
+| Manuscript LaTeX tables (all numerical tables) | `study/src/generate_manuscript_tables.py` | Nothing beyond this repository — reads only `study/results/*.json`/`*.csv` already included here |
 | Results report | `study/src/generate_results_report.py` | Nothing beyond this repository — reads only `study/results/*.json`/`*.csv` already included here |
 
 **Verified independently runnable from a fresh checkout, no GPU/dataset/checkpoints needed:**
-`run_statistics.py`, `run_corrected_statistics.py`, `build_concordance_table.py`, and
-`generate_results_report.py` were each re-run against only the files already committed in
-`study/results/` and reproduced their respective output files byte-for-byte. These four
-scripts are the ones that turn the per-run metrics into the statistical claims reported in
-the paper, so the core statistical analysis can be independently checked without any of the
-external resources listed above. Separately, `study/src/test_mc_dropout.py` is a self-contained
-sanity check of the MC-Dropout hook against a pretrained `yolov8n.pt` and a synthetic image —
-it needs network access to fetch the pretrained weights on first run, but no OpenCAS/EndoVis
-data.
+`run_statistics.py`, `run_corrected_statistics.py`, `build_concordance_table.py`,
+`generate_manuscript_tables.py`, and `generate_results_report.py` were each re-run against
+only the files already committed in `study/results/` and reproduced their respective output
+files byte-for-byte (or, for `generate_manuscript_tables.py`, value-for-value against the
+manuscript's own tables — see `study/manuscript_tables/README.md`). These five scripts are
+the ones that turn the per-run metrics into every statistical claim and every numerical
+table reported in the paper, so the core statistical analysis and all manuscript tables can
+be independently checked without any of the external resources listed above. The one
+exception is `run_full_recertification.py` (any-instrument re-scoring of the full
+46-comparison family): it depends on `sensitivity_results.json` and
+`gapfill_sensitivity_results.json`, two large per-prediction result files that are not
+included in this repository due to size; only its small aggregated output
+(`full_recertification_any_instrument.json`) is committed, and that file is what
+`build_concordance_table.py` and `generate_manuscript_tables.py` actually consume. Separately,
+`study/src/test_mc_dropout.py` is a self-contained sanity check of the MC-Dropout hook
+against a pretrained `yolov8n.pt` and a synthetic image — it needs network access to fetch
+the pretrained weights on first run, but no OpenCAS/EndoVis data.
 
 ## Expected outputs
 

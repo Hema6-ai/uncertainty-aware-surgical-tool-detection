@@ -51,16 +51,24 @@ def main():
         # crosses 0, which would otherwise silently loosen the any-instrument criterion
         # relative to the merged-box one.
         a_ci_excludes_zero = not (a["bootstrap_ci95_lo"] <= 0 <= a["bootstrap_ci95_hi"])
-        a_survives = (a.get("sig") == "**") and a_ci_excludes_zero
+        a_holm_significant = a.get("wilcoxon_p_holm_adjusted") is not None and a["wilcoxon_p_holm_adjusted"] < 0.05
+        assert a_holm_significant == (a.get("sig") == "**"), (
+            "wilcoxon_p_holm_adjusted<0.05 disagrees with the sig flag for " + key)
+        a_survives = a_holm_significant and a_ci_excludes_zero
         m_sign = "+" if m["mean_diff"] >= 0 else "-"
         a_sign = "+" if a["mean_diff"] >= 0 else "-"
         rows.append({
             "finding": key,
             "merged_mean_diff": m["mean_diff"],
+            "merged_ci95_lo": m["bootstrap_ci95_lo"],
+            "merged_ci95_hi": m["bootstrap_ci95_hi"],
             "merged_p_holm": m.get("wilcoxon_p_holm_adjusted"),
             "merged_survives": m_survives,
             "any_instrument_mean_diff": a["mean_diff"],
+            "any_instrument_ci95_lo": a["bootstrap_ci95_lo"],
+            "any_instrument_ci95_hi": a["bootstrap_ci95_hi"],
             "any_instrument_p_raw": a.get("wilcoxon_p"),
+            "any_instrument_p_holm": a.get("wilcoxon_p_holm_adjusted"),
             "any_instrument_survives": a_survives,
             "verdict": verdict_for(m_survives, a_survives, m_sign, a_sign),
         })

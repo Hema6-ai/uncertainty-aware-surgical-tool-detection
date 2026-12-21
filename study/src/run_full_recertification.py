@@ -368,20 +368,24 @@ def comparison_8_9_tta(native):
 
 
 def holm_bonferroni(results, alpha=0.05):
-    """results: list of dicts with 'wilcoxon_p' (float or None). Returns the same list with a
-    'sig' field added: the corrected-significant threshold label, or None."""
-    indexed = [(i, r) for i, r in enumerate(results) if r.get("wilcoxon_p") is not None]
-    indexed.sort(key=lambda t: t[1]["wilcoxon_p"])
-    n = len(indexed)
-    sig_flags = [False] * len(results)
-    for rank, (i, r) in enumerate(indexed):
-        threshold = alpha / (n - rank)
-        if r["wilcoxon_p"] < threshold:
-            sig_flags[i] = True
-        else:
-            break
+    """results: list of dicts with 'wilcoxon_p' (float or None). Returns the same list with
+    'wilcoxon_p_holm_adjusted' (the numeric Holm-adjusted p-value, same running-max formula as
+    run_corrected_statistics.py's holm_bonferroni(), so both sides of the concordance table are
+    computed identically and auditably) and 'sig' (the corrected-significant threshold label,
+    or None, kept for backward compatibility with existing readers of this field)."""
+    n = len(results)
+    p_values = [r["wilcoxon_p"] if r.get("wilcoxon_p") is not None else 1.0 for r in results]
+    indexed = sorted(range(n), key=lambda i: p_values[i])
+    adjusted = [None] * n
+    running_max = 0.0
+    for rank, orig_idx in enumerate(indexed):  # rank is 0-indexed, so k = rank+1
+        k = rank + 1
+        raw_adj = p_values[orig_idx] * (n - k + 1)
+        running_max = max(running_max, raw_adj)
+        adjusted[orig_idx] = min(running_max, 1.0)
     for i, r in enumerate(results):
-        r["sig"] = "**" if sig_flags[i] else None
+        r["wilcoxon_p_holm_adjusted"] = adjusted[i]
+        r["sig"] = "**" if adjusted[i] < alpha else None
     return results
 
 

@@ -13,6 +13,7 @@
       "bootstrap_ci95_hi": 0.03886847980651793,
       "wilcoxon_stat": 301.0,
       "wilcoxon_p": 0.6246803064132109,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -24,6 +25,7 @@
       "bootstrap_ci95_hi": 0.04695195719073317,
       "wilcoxon_stat": 317.0,
       "wilcoxon_p": 0.4464752087369561,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -35,6 +37,7 @@
       "bootstrap_ci95_hi": 0.051802652169530894,
       "wilcoxon_stat": 327.0,
       "wilcoxon_p": 0.9319914075895213,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -46,6 +49,7 @@
       "bootstrap_ci95_hi": 0.0484125510593593,
       "wilcoxon_stat": 340.0,
       "wilcoxon_p": 0.8697589171642903,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -57,6 +61,7 @@
       "bootstrap_ci95_hi": 0.10234100946296278,
       "wilcoxon_stat": 293.0,
       "wilcoxon_p": 0.5393326855264604,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -68,6 +73,7 @@
       "bootstrap_ci95_hi": 0.15321084199668025,
       "wilcoxon_stat": 204.0,
       "wilcoxon_p": 0.02534491643018555,
+      "wilcoxon_p_holm_adjusted": 0.6843127436150098,
       "sig": null
     },
     {
@@ -79,6 +85,7 @@
       "bootstrap_ci95_hi": 0.05177505657147474,
       "wilcoxon_stat": 93.0,
       "wilcoxon_p": 0.6742229461669922,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -90,6 +97,7 @@
       "bootstrap_ci95_hi": 0.0711349478824631,
       "wilcoxon_stat": 88.0,
       "wilcoxon_p": 0.5458755493164062,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -101,6 +109,7 @@
       "bootstrap_ci95_hi": 0.03658621697413204,
       "wilcoxon_stat": 83.0,
       "wilcoxon_p": 0.4304332733154297,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -112,6 +121,7 @@
       "bootstrap_ci95_hi": 0.014836550115397107,
       "wilcoxon_stat": 88.0,
       "wilcoxon_p": 0.7781771795228314,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -123,6 +133,7 @@
       "bootstrap_ci95_hi": -0.034623938096437705,
       "wilcoxon_stat": 42.0,
       "wilcoxon_p": 0.017181396484375,
+      "wilcoxon_p_holm_adjusted": 0.4810791015625,
       "sig": null
     },
     {
@@ -134,6 +145,7 @@
       "bootstrap_ci95_hi": -0.017513636273194823,
       "wilcoxon_stat": 68.0,
       "wilcoxon_p": 0.17685317993164062,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -145,6 +157,7 @@
       "bootstrap_ci95_hi": 0.029390792317845256,
       "wilcoxon_stat": 234.0,
       "wilcoxon_p": 0.7942198486998677,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -156,6 +169,7 @@
       "bootstrap_ci95_hi": 0.05423448875838827,
       "wilcoxon_stat": 215.0,
       "wilcoxon_p": 0.3694013226777315,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -167,6 +181,7 @@
       "bootstrap_ci95_hi": -0.02911266397254037,
       "wilcoxon_stat": 30.0,
       "wilcoxon_p": 0.0506591796875,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -178,6 +193,7 @@
       "bootstrap_ci95_hi": 0.01668428715450629,
       "wilcoxon_stat": 68.0,
       "wilcoxon_p": 1.0,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -189,6 +205,7 @@
       "bootstrap_ci95_hi": 0.1514450000279782,
       "wilcoxon_stat": 16.0,
       "wilcoxon_p": 7.0807111584929455e-28,
+      "wilcoxon_p_holm_adjusted": 3.257127132906755e-26,
       "sig": "**"
     },
     {
@@ -200,6 +217,7 @@
       "bootstrap_ci95_hi": 0.13381718325043251,
       "wilcoxon_stat": 258.0,
       "wilcoxon_p": 6.153996428021795e-26,
+      "wilcoxon_p_holm_adjusted": 2.7692983926098075e-24,
       "sig": "**"
     },
     {
@@ -211,6 +229,7 @@
       "bootstrap_ci95_hi": 0.12318536596243576,
       "wilcoxon_stat": 191.0,
       "wilcoxon_p": 7.186614243071757e-12,
+      "wilcoxon_p_holm_adjusted": 2.9465118396594205e-10,
       "sig": "**"
     },
     {
@@ -222,6 +241,7 @@
       "bootstrap_ci95_hi": 0.022180561210741984,
       "wilcoxon_stat": 1203.0,
       "wilcoxon_p": 0.04549467513098869,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -233,6 +253,7 @@
       "bootstrap_ci95_hi": 0.09051948981039025,
       "wilcoxon_stat": 266.0,
       "wilcoxon_p": 0.2022527121589519,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -244,6 +265,7 @@
       "bootstrap_ci95_hi": 0.02131123779894062,
       "wilcoxon_stat": 86.0,
       "wilcoxon_p": 0.49800872802734375,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -255,6 +277,7 @@
       "bootstrap_ci95_hi": 0.08090639746220557,
       "wilcoxon_stat": 279.0,
       "wilcoxon_p": 0.2809822081180755,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -266,6 +289,7 @@
       "bootstrap_ci95_hi": 0.00014244847514250926,
       "wilcoxon_stat": 83.0,
       "wilcoxon_p": 0.4304332733154297,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -277,6 +301,7 @@
       "bootstrap_ci95_hi": 0.14852103256580265,
       "wilcoxon_stat": 2864.0,
       "wilcoxon_p": 1.51558337591285e-07,
+      "wilcoxon_p_holm_adjusted": 5.75921682846883e-06,
       "sig": "**"
     },
     {
@@ -288,6 +313,7 @@
       "bootstrap_ci95_hi": 0.10511545504218267,
       "wilcoxon_stat": 4183.0,
       "wilcoxon_p": 0.001869482278121155,
+      "wilcoxon_p_holm_adjusted": 0.0542149860655135,
       "sig": null
     },
     {
@@ -299,6 +325,7 @@
       "bootstrap_ci95_hi": 0.1525823538396637,
       "wilcoxon_stat": 242.0,
       "wilcoxon_p": 3.8618388540105854e-11,
+      "wilcoxon_p_holm_adjusted": 1.5447355416042343e-09,
       "sig": "**"
     },
     {
@@ -310,6 +337,7 @@
       "bootstrap_ci95_hi": 0.16250722661691785,
       "wilcoxon_stat": 268.0,
       "wilcoxon_p": 8.897913452286626e-11,
+      "wilcoxon_p_holm_adjusted": 3.470186246391784e-09,
       "sig": "**"
     },
     {
@@ -321,6 +349,7 @@
       "bootstrap_ci95_hi": 0.07400214465049579,
       "wilcoxon_stat": 15605.0,
       "wilcoxon_p": 0.00151888105334836,
+      "wilcoxon_p_holm_adjusted": 0.0455664316004508,
       "sig": "**"
     },
     {
@@ -332,6 +361,7 @@
       "bootstrap_ci95_hi": 0.17641273494728607,
       "wilcoxon_stat": 7618.0,
       "wilcoxon_p": 3.644259767493915e-06,
+      "wilcoxon_p_holm_adjusted": 0.00012754909186228703,
       "sig": "**"
     },
     {
@@ -343,6 +373,7 @@
       "bootstrap_ci95_hi": 0.02174871280574267,
       "wilcoxon_stat": 16993.0,
       "wilcoxon_p": 0.0013075119057240536,
+      "wilcoxon_p_holm_adjusted": 0.04168991168224115,
       "sig": "**"
     },
     {
@@ -354,6 +385,7 @@
       "bootstrap_ci95_hi": 0.19648266455698668,
       "wilcoxon_stat": 5262.0,
       "wilcoxon_p": 2.2843899175792556e-19,
+      "wilcoxon_p_holm_adjusted": 1.0051315637348724e-17,
       "sig": "**"
     },
     {
@@ -365,6 +397,7 @@
       "bootstrap_ci95_hi": 0.08420902035034171,
       "wilcoxon_stat": 15141.0,
       "wilcoxon_p": 0.07257357310719763,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -376,6 +409,7 @@
       "bootstrap_ci95_hi": 0.1553930819969103,
       "wilcoxon_stat": 8790.0,
       "wilcoxon_p": 2.608004238348385e-06,
+      "wilcoxon_p_holm_adjusted": 9.388815258054185e-05,
       "sig": "**"
     },
     {
@@ -387,6 +421,7 @@
       "bootstrap_ci95_hi": 0.05778732424219024,
       "wilcoxon_stat": 4294.0,
       "wilcoxon_p": 0.00025615019559877266,
+      "wilcoxon_p_holm_adjusted": 0.00870910665035827,
       "sig": "**"
     },
     {
@@ -398,6 +433,7 @@
       "bootstrap_ci95_hi": 0.2634499866969888,
       "wilcoxon_stat": 2079.0,
       "wilcoxon_p": 3.01355155469112e-13,
+      "wilcoxon_p_holm_adjusted": 1.2656916529702704e-11,
       "sig": "**"
     },
     {
@@ -409,6 +445,7 @@
       "bootstrap_ci95_hi": 0.012803739233521355,
       "wilcoxon_stat": 6280.5,
       "wilcoxon_p": 0.7858280191711279,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -420,6 +457,7 @@
       "bootstrap_ci95_hi": 0.08060401197378635,
       "wilcoxon_stat": 5608.0,
       "wilcoxon_p": 0.15635545276559515,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -431,6 +469,7 @@
       "bootstrap_ci95_hi": 0.2613058812462781,
       "wilcoxon_stat": 1372.0,
       "wilcoxon_p": 9.666748336549971e-18,
+      "wilcoxon_p_holm_adjusted": 4.1567017847164873e-16,
       "sig": "**"
     },
     {
@@ -442,6 +481,7 @@
       "bootstrap_ci95_hi": 0.0761538918486337,
       "wilcoxon_stat": 4066.0,
       "wilcoxon_p": 0.001302809740070036,
+      "wilcoxon_p_holm_adjusted": 0.04168991168224115,
       "sig": "**"
     },
     {
@@ -453,6 +493,7 @@
       "bootstrap_ci95_hi": 0.008999095921286653,
       "wilcoxon_stat": 4959.0,
       "wilcoxon_p": 0.28891254095808816,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -464,6 +505,7 @@
       "bootstrap_ci95_hi": 0.00839068078511866,
       "wilcoxon_stat": 5502.0,
       "wilcoxon_p": 0.9832001328316798,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -475,6 +517,7 @@
       "bootstrap_ci95_hi": 0.0028470462614973574,
       "wilcoxon_stat": 1232.0,
       "wilcoxon_p": 0.12439357463206835,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     },
     {
@@ -486,6 +529,7 @@
       "bootstrap_ci95_hi": 0.004410590836383878,
       "wilcoxon_stat": 940.0,
       "wilcoxon_p": 0.0011082126006770156,
+      "wilcoxon_p_holm_adjusted": 0.03657101582234151,
       "sig": "**"
     },
     {
@@ -497,6 +541,7 @@
       "bootstrap_ci95_hi": 0.07404652835290239,
       "wilcoxon_stat": 38604.0,
       "wilcoxon_p": 4.378089351765647e-07,
+      "wilcoxon_p_holm_adjusted": 1.6198930601532893e-05,
       "sig": "**"
     },
     {
@@ -508,6 +553,7 @@
       "bootstrap_ci95_hi": 0.05086911034829738,
       "wilcoxon_stat": 779.0,
       "wilcoxon_p": 0.7058772041396677,
+      "wilcoxon_p_holm_adjusted": 1.0,
       "sig": null
     }
   ],
